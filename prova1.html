@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prova 1 · Listas, pilhas, filas e hash — EDA</title>
+  <meta name="description" content="Resolução comentada da Prova 1 de Estrutura de Dados: listas duplamente encadeadas, pilhas, fila circular, tabela hash e fila dinâmica.">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("eda:theme");
+        var theme = stored ? JSON.parse(stored) : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+      } catch (error) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="EDA Gabaritos comentados — início">
+        <span class="brand-mark" aria-hidden="true">{ }</span>
+        <span class="brand-text">EDA<span class="brand-dot">.</span>Resoluções<small>Estrutura de Dados</small></span>
+      </a>
+
+      <nav class="site-nav" id="menu-principal" data-nav aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="prova1.html">1º Bimestre</a>
+        <a href="prova2.html">2º Bimestre</a>
+        <a href="conteudo.html">Conteúdo</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema" title="Alternar tema">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Trilha de navegação">
+          <a href="index.html">Início</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span aria-current="page">Prova 1</span>
+        </nav>
+
+        <div class="page-hero-grid">
+          <div>
+            <span class="eyebrow">1º Bimestre · Prova 01</span>
+            <h1>Listas, pilhas, filas e tabelas hash</h1>
+            <p>Dez questões resolvidas com o raciocínio completo: por que a alternativa correta funciona, por que as outras falham e qual conceito você precisa levar para a prova.</p>
+            <div class="meta-row">
+              <span class="meta-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                8 objetivas
+              </span>
+              <span class="meta-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+                2 discursivas
+              </span>
+              <span class="meta-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                ± 50 min de revisão
+              </span>
+            </div>
+          </div>
+
+          <div class="progress-card">
+            <div class="progress-top">
+              <span class="progress-label">Seu progresso</span>
+              <strong data-progress-text>0 de 10 revisadas</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Questões revisadas da Prova 1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-fill" data-progress-bar></div>
+            </div>
+            <p>Marque cada questão como revisada ao terminar. O progresso fica salvo neste navegador.</p>
+            <button class="btn btn--ghost btn--sm" type="button" data-reset-progress>Zerar progresso</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container exam-layout">
+      <main class="exam-main">
+        <section class="question-section" data-question-section>
+          <div class="section-heading section-heading--compact">
+            <div>
+              <h2>Questões objetivas</h2>
+              <p>1 a 8 · 0,5 ponto cada</p>
+            </div>
+            <span class="badge badge--muted">gabarito oficial</span>
+          </div>
+
+          <div class="toolbar">
+            <div class="filter-chips" role="group" aria-label="Filtrar questões">
+              <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Todas <span>10</span></button>
+              <button class="chip" type="button" data-filter="objetiva" aria-pressed="false">Objetivas <span>8</span></button>
+              <button class="chip" type="button" data-filter="discursiva" aria-pressed="false">Discursivas <span>2</span></button>
+              <button class="chip" type="button" data-filter="pending" aria-pressed="false">Não revisadas</button>
+            </div>
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <span class="sr-only">Buscar nas questões</span>
+              <input type="search" data-search placeholder="Buscar no enunciado...">
+            </label>
+          </div>
+
+          <p class="filter-status" data-filter-status aria-live="polite">10 questões com gabarito e explicação.</p>
+
+          <article class="question" id="q1" data-question="p1q1" data-type="objetiva" data-correct="a">
+            <header class="question-head">
+              <span class="question-number" aria-hidden="true">01</span>
+              <div class="question-meta">
+                <span class="badge">Objetiva</span>
+                <span class="badge badge--muted">0,5 pt</span>
+                <span class="badge badge--muted">Listas</span>
+              </div>
+              <button class="review-btn" type="button" aria-pressed="false" title="Marcar questão como revisada">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="review-label">Revisar</span>
+              </button>
+            </header>
+            <div class="question-body">
+              <div class="question-stem">
+                <p>Em um aplicativo de player de música, o recurso de “Playlist” permite ao usuário avançar para a próxima música, retroceder para a música anterior e remover a música que está tocando no momento com máxima eficiência. Do ponto de vista da arquitetura de software, qual estrutura de dados dinâmica fornece a base mais adequada para implementar essa funcionalidade, garantindo complexidade <code>O(1)</code> para a remoção da música atual?</p>
+              </div>
+
+              <ol class="options">
+                <li class="option" data-letter="a"><span class="option-letter">a</span><span class="option-text">Lista Duplamente Encadeada Dinâmica.</span><span class="correct-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> correta</span></li>
+                <li class="option" data-letter="b"><span class="option-letter">b</span><span class="option-text">Lista Simplesmente Encadeada Dinâmica.</span></li>
+                <li class="option" data-letter="c"><span class="option-letter">c</span><span class="option-text">Fila Estática Circular.</span></li>
+                <li class="option" data-letter="d"><span class="option-letter">d</span><span class="option-text">Pilha Dinâmica.</span></li>
+                <li class="option" data-letter="e"><span class="option-letter">e</span><span class="option-text">Tabela Hash com Endereçamento Aberto.</span></li>
+              </ol>
+
+              <details class="answer">
+                <summary>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  Ver gabarito e explicação
+                  <span class="summary-hint"></span>
+                </summary>
+                <div class="answer-content">
+                  <div class="answer-key"><span class="label">Gabarito</span> <strong>a) Lista Duplamente Encadeada Dinâmica.</strong></div>
+
+                  <h4>Por que a alternativa está correta</h4>
+                  <p>Uma playlist precisa de três operações: avançar, retroceder e remover a música atual. Em uma <strong>lista duplamente encadeada</strong>, cada nó possui ponteiros para o anterior e para o próximo. Assim, se você já tem o nó da música tocando, avançar e retroceder custam <code>O(1)</code> e a remoção também custa <code>O(1)</code>: basta religar <code>ant-&gt;prox</code> ao <code>prox</code> e <code>prox-&gt;ant</code> ao <code>ant</code>.</p>
+
+                  <pre class="code"><code>typedef struct No {
+    int musica;
+    struct No *ant;
+    struct No *prox;
+} No;
+
+/* remoção do nó atual, já referenciado */
+void removerAtual(No *atual) {
+    if (atual-&gt;ant) atual-&gt;ant-&gt;prox = atual-&gt;prox;
+    if (atual-&gt;prox) atual-&gt;prox-&gt;ant = atual-&gt;ant;
+    free(atual);
+}</code></pre>
+
+                  <h4>Por que as outras alternativas falham</h4>
+                  <ul>
+                    <li><strong>b)</strong> Na lista simplesmente encadeada, para remover o nó atual é preciso encontrar o predecessor — percurso <code>O(n)</code> no pior caso.</li>
+                    <li><strong>c)</strong> A fila circular impõe acesso FIFO; não há navegação arbitrária para frente e para trás.</li>
+                    <li><strong>d)</strong> A pilha impõe LIFO; não permite escolher a próxima música na ordem da playlist.</li>
+                    <li><strong>e)</strong> A tabela hash oferece busca média <code>O(1)</code>, mas não mantém a ordem das músicas nem os vizinhos anterior/próximo.</li>
+                  </ul>
+
+                  <div class="concept-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Conceito-chave</h4>
+                    <p><strong>Lista duplamente encadeada:</strong> cada nó conhece os dois vizinhos. O custo de remover um nó <em>já referenciado</em> é constante. Se você só tivesse o valor da música, ainda precisaria localizar o nó — aí a busca seria <code>O(n)</code>.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="question" id="q2" data-question="p1q2" data-type="objetiva" data-correct="d">
+            <header class="question-head">
+              <span class="question-number" aria-hidden="true">02</span>
+              <div class="question-meta">
+                <span class="badge">Objetiva</span>
+                <span class="badge badge--muted">0,5 pt</span>
+                <span class="badge badge--muted">Pilhas</span>
+              </div>
+              <button class="review-btn" type="button" aria-pressed="false" title="Marcar questão como revisada">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="review-label">Revisar</span>
+              </button>
+            </header>
+            <div class="question-body">
+              <div class="question-stem">
+                <p>Você está desenvolvendo a funcionalidade de “Desfazer” (Undo) e “Refazer” (Redo) de um editor de código-fonte. A modelagem padrão para este problema utiliza duas estruturas de dados. Assinale a alternativa que descreve corretamente as estruturas utilizadas e o comportamento do sistema quando o usuário desfaz uma ação e, em seguida, digita um novo texto:</p>
+              </div>
+
+              <ol class="options">
+                <li class="option" data-letter="a"><span class="option-letter">a</span><span class="option-text">Utilizam-se duas Filas. Ao digitar um novo texto, ambas as filas são esvaziadas para economizar memória.</span></li>
+                <li class="option" data-letter="b"><span class="option-letter">b</span><span class="option-text">Utiliza-se uma Lista Circular. Ao digitar um novo texto, o ponteiro de inserção simplesmente avança, mantendo o histórico de refazer intacto.</span></li>
+                <li class="option" data-letter="c"><span class="option-letter">c</span><span class="option-text">Utilizam-se duas Pilhas (Pilha Undo e Pilha Redo). Ao digitar um novo texto, ele é empilhado na Pilha Redo, preservando o histórico futuro.</span></li>
+                <li class="option" data-letter="d"><span class="option-letter">d</span><span class="option-text">Utilizam-se duas Pilhas (Pilha Undo e Pilha Redo). Ao desfazer, a ação move da Pilha Undo para a Pilha Redo. Ao digitar um novo texto, a Pilha Redo é esvaziada.</span></li>
+                <li class="option" data-letter="e"><span class="option-letter">e</span><span class="option-text">Utiliza-se uma Tabela Hash mapeando timestamps para ações. Ao digitar um novo texto, o histórico anterior é indexado sequencialmente.</span></li>
+              </ol>
+
+              <details class="answer">
+                <summary>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  Ver gabarito e explicação
+                  <span class="summary-hint"></span>
+                </summary>
+                <div class="answer-content">
+                  <div class="answer-key"><span class="label">Gabarito</span> <strong>d) Duas pilhas; ao desfazer, a ação vai de Undo para Redo, e um novo texto limpa a Pilha Redo.</strong></div>
+
+                  <h4>Por que a alternativa está correta</h4>
+                  <p>O histórico funciona como uma pilha: a última ação é a primeira a ser desfeita (LIFO). Quando o usuário desfaz, a ação sai da <strong>Pilha Undo</strong> e entra na <strong>Pilha Redo</strong>, permitindo refazê-la. Se, nesse momento, o usuário digitar algo novo, o ramo futuro deixa de fazer sentido — por isso a Pilha Redo é esvaziada.</p>
+
+                  <pre class="diagram">Undo: [digitar A] [digitar B] [apagar C]   ← topo
+Redo: []
+
+Desfazer "apagar C":
+Undo: [digitar A] [digitar B]
+Redo: [apagar C]                            ← topo
+
+Digitar "novo texto":
+Undo: [digitar A] [digitar B] [novo texto]
+Redo: []                                    ← histórico futuro descartado</pre>
+
+                  <h4>Por que as outras alternativas falham</h4>
+                  <ul>
+                    <li><strong>a)</strong> Filas usam FIFO; o Desfazer precisaria remover a ação mais antiga, não a mais recente.</li>
+                    <li><strong>b)</strong> Manter o Redo intacto após uma edição criaria um histórico inconsistente, com dois futuros possíveis.</li>
+                    <li><strong>c)</strong> O novo texto deve entrar na Pilha Undo; se fosse para a Redo, o “Refazer” reproduziria uma ação que já aconteceu.</li>
+                    <li><strong>e)</strong> Uma tabela hash não representa a ordem temporal das ações; não há como saber qual foi a última.</li>
+                  </ul>
+
+                  <div class="concept-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Conceito-chave</h4>
+                    <p><strong>Pilha (LIFO):</strong> a última entrada é a primeira a sair. Sempre que o problema envolve “voltar”, “desfazer” ou “histórico”, a pilha é a candidata natural. Duas pilhas permitem navegar para trás e para frente sem perder o estado.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="question" id="q3" data-question="p1q3" data-type="objetiva" data-correct="e">
+            <header class="question-head">
+              <span class="question-number" aria-hidden="true">03</span>
+              <div class="question-meta">
+                <span class="badge">Objetiva</span>
+                <span class="badge badge--muted">0,5 pt</span>
+                <span class="badge badge--muted">Filas</span>
+              </div>
+              <button class="review-btn" type="button" aria-pressed="false" title="Marcar questão como revisada">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="review-label">Revisar</span>
+              </button>
+            </header>
+            <div class="question-body">
+              <div class="question-stem">
+                <p>Um sistema de roteamento web (API Gateway) precisa gerenciar o pico de requisições disparadas por clientes. Para evitar sobrecarga no servidor principal, o engenheiro de software implementou um buffer utilizando uma Fila Estática Circular de tamanho predefinido <code>N</code>. Quando o buffer está cheio, novas requisições são descartadas (HTTP 429 — Too Many Requests).</p>
+                <p>Considerando <code>inicio</code> e <code>fim</code> como índices do vetor, qual é a vantagem fundamental de usar a abordagem “Circular” em vez de uma Fila Estática linear simples neste contexto de sistema?</p>
+              </div>
+
+              <ol class="options">
+                <li class="option" data-letter="a"><span class="option-letter">a</span><span class="option-text">A fila circular permite que os elementos sejam ordenados por prioridade em tempo <code>O(1)</code>.</span></li>
+                <li class="option" data-letter="b"><span class="option-letter">b</span><span class="option-text">A fila circular previne a falha de segmentação (segmentation fault) ao acessar índices fora dos limites do vetor.</span></li>
+                <li class="option" data-letter="c"><span class="option-letter">c</span><span class="option-text">A fila circular dobra automaticamente de tamanho (alocação dinâmica) sempre que o índice <code>fim</code> alcança o valor <code>N</code>.</span></li>
+                <li class="option" data-letter="d"><span class="option-letter">d</span><span class="option-text">A fila circular permite transformar o buffer em uma estrutura LIFO sob condições de estresse da API.</span></li>
+                <li class="option" data-letter="e"><span class="option-letter">e</span><span class="option-text">A fila circular evita o deslocamento de todos os elementos (<code>O(N)</code>) a cada remoção ou o falso cenário de fila cheia quando há espaços vazios no início do vetor.</span></li>
+              </ol>
+
+              <details class="answer">
+                <summary>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  Ver gabarito e explicação
+                  <span class="summary-hint"></span>
+                </summary>
+                <div class="answer-content">
+                  <div class="answer-key"><span class="label">Gabarito</span> <strong>e) A circularidade evita deslocamentos <code>O(N)</code> e o falso “cheio” com espaço livre no início.</strong></div>
+
+                  <h4>Por que a alternativa está correta</h4>
+                  <p>Em uma fila estática linear, quando o índice <code>fim</code> chega ao final do vetor, não há mais onde inserir — mesmo que as primeiras posições estejam livres após remoções. Para reaproveitá-las, seria necessário deslocar todos os elementos para o início, custando <code>O(N)</code> por remoção. A fila circular resolve isso com aritmética modular: ao chegar ao fim, o índice volta para a posição <code>0</code>.</p>
+
+                  <pre class="code"><code>#define MAX 8
+int fila[MAX];
+int inicio = 0, fim = 0, qtd = 0;
+
+void enfileirar(int valor) {
+    if (qtd == MAX) return;          /* buffer cheio: descarta */
+    fila[fim] = valor;
+    fim = (fim + 1) % MAX;           /* volta ao início */
+    qtd++;
+}</code></pre>
+
+                  <p>Com isso, inserir e remover continuam custando <code>O(1)</code>, e o buffer usa todas as posições disponíveis antes de recusar novas requisições.</p>
+
+                  <h4>Por que as outras alternativas falham</h4>
+                  <ul>
+                    <li><strong>a)</strong> Prioridade exige outra estrutura (heap, por exemplo); a circularidade não ordena nada.</li>
+                    <li><strong>b)</strong> A circularidade não impede acessos fora dos limites — inclusive o erro da questão 5 mostra isso.</li>
+                    <li><strong>c)</strong> Fila estática tem tamanho fixo; não dobra automaticamente.</li>
+                    <li><strong>d)</strong> A política continua FIFO; circular é a forma de reaproveitar o vetor, não de mudar a disciplina.</li>
+                  </ul>
+
+                  <div class="concept-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Conceito-chave</h4>
+                    <p><strong>Fila circular:</strong> os índices “dão a volta” com <code>% N</code>. Ela é ideal para buffers de tamanho fixo, escalonadores e comunicação entre produtor e consumidor. O controle de cheio pode ser feito com um contador <code>qtd</code> ou deixando um slot vazio.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="question" id="q4" data-question="p1q4" data-type="objetiva" data-correct="e">
+            <header class="question-head">
+              <span class="question-number" aria-hidden="true">04</span>
+              <div class="question-meta">
+                <span class="badge">Objetiva</span>
+                <span class="badge badge--muted">0,5 pt</span>
+                <span class="badge badge--muted">Pilhas</span>
+              </div>
+              <button class="review-btn" type="button" aria-pressed="false" title="Marcar questão como revisada">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="review-label">Revisar</span>
+              </button>
+            </header>
+            <div class="question-body">
+              <div class="question-stem">
+                <p>Ao desenvolver o motor de um navegador web (browser), a funcionalidade que avalia o aninhamento correto de tags HTML (ex.: <code>&lt;div&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;</code>) utiliza fortemente qual das seguintes estruturas de dados para validar sua corretude léxica e por quê?</p>
+              </div>
+
+              <ol class="options">
+                <li class="option" data-letter="a"><span class="option-letter">a</span><span class="option-text">Fila, pois as tags devem ser fechadas na mesma ordem (FIFO) em que foram abertas.</span></li>
+                <li class="option" data-letter="b"><span class="option-letter">b</span><span class="option-text">Lista Circular, pois as páginas web frequentemente possuem links cíclicos entre si.</span></li>
+                <li class="option" data-letter="c"><span class="option-letter">c</span><span class="option-text">Tabela Hash, pois permite mapear cada tag de abertura diretamente para sua tag de fechamento em <code>O(1)</code>.</span></li>
+                <li class="option" data-letter="d"><span class="option-letter">d</span><span class="option-text">Fila de Prioridade, pois tags como <code>&lt;html&gt;</code> têm prioridade de fechamento sobre tags como <code>&lt;b&gt;</code>.</span></li>
+                <li class="option" data-letter="e"><span class="option-letter">e</span><span class="option-text">Pilha, pois a última tag aberta deve ser obrigatoriamente a primeira a ser fechada (LIFO).</span></li>
+              </ol>
+
+              <details class="answer">
+                <summary>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  Ver gabarito e explicação
+                  <span class="summary-hint"></span>
+                </summary>
+                <div class="answer-content">
+                  <div class="answer-key"><span class="label">Gabarito</span> <strong>e) Pilha, pois o aninhamento exige LIFO.</strong></div>
+
+                  <h4>Por que a alternativa está correta</h4>
+                  <p>Tags HTML se aninham: a última tag aberta precisa ser a primeira fechada. O parser empilha cada tag de abertura e, ao encontrar uma de fechamento, desempilha e compara. Se a tag não corresponder ou a pilha estiver vazia, o documento é inválido. No final, a pilha deve estar vazia.</p>
+
+                  <pre class="diagram">&lt;div&gt; &lt;p&gt; texto &lt;/p&gt; &lt;/div&gt;
+
+abre &lt;div&gt;   → pilha: [div]
+abre &lt;p&gt;     → pilha: [div, p]
+fecha &lt;/p&gt;   → desempilha p  ✓
+fecha &lt;/div&gt; → desempilha div ✓
+fim           → pilha vazia  ✓</pre>
+
+                  <h4>Por que as outras alternativas falham</h4>
+                  <ul>
+                    <li><strong>a)</strong> FIFO fecharia a tag mais antiga primeiro, o que quebraria o aninhamento.</li>
+                    <li><strong>b)</strong> Links cíclicos entre páginas não têm relação com a validação léxica de tags.</li>
+                    <li><strong>c)</strong> A hash pode até mapear nomes de tags, mas não guarda a ordem de abertura/fechamento.</li>
+                    <li><strong>d)</strong> Não existe “prioridade de fechamento” entre tags; a regra é estrutural e LIFO.</li>
+                  </ul>
+
+                  <div class="concept-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Conceito-chave</h4>
+                    <p>Além de HTML, a pilha aparece na avaliação de expressões, na verificação de parênteses, no histórico de navegação e na própria pilha de chamadas do sistema operacional.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="question" id="q5" data-question="p1q5" data-type="objetiva" data-correct="a">
+            <header class="question-head">
+              <span class="question-number" aria-hidden="true">05</span>
+              <div class="question-meta">
+                <span class="badge">Objetiva</span>
+                <span class="badge badge--muted">0,5 pt</span>
+                <span class="badge badge--muted">Fila circular</span>
+              </div>
+              <button class="review-btn" type="button" aria-pressed="false" title="Marcar questão como revisada">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="review-label">Revisar</span>
+              </button>
+            </header>
+            <div class="question-body">
+              <div class="question-stem">
+                <p>Um desenvolvedor implementou a função de inserção (<code>enqueue</code>) para uma Fila Estática Circular controlada por um vetor em C, com a intenção de sobregravar as posições assim que chegassem ao fim do vetor:</p>
+                <pre class="code"><code>#define MAX 5
+int fila[MAX];
+int inicio = 0, fim = 0, qtd = 0;
+
+void enfileirar(int valor) {
+    if (qtd == MAX) return;
+    fila[fim++] = valor;
+    if (fim &gt; MAX) {
+        fim = 0;
+    }
+    qtd++;
+}</code></pre>
+                <p>Considerando que os índices válidos do vetor vão de <code>0</code> a <code>4</code>, o que acontecerá após a quinta inserção (<code>fim</code> atingir o valor <code>5</code>)?</p>
+              </div>
+
+              <ol class="options">
+                <li class="option" data-letter="a"><span class="option-letter">a</span><span class="option-text">Ocorre uma falha lógica no limite: como a condição é <code>fim &gt; MAX</code> (<code>5 &gt; 5</code>, que é falso), o valor de <code>fim</code> não será zerado, causando acesso fora dos limites (buffer overflow) na próxima inserção.</span></li>
+                <li class="option" data-letter="b"><span class="option-letter">b</span><span class="option-text">A função funciona perfeitamente, garantindo a circularidade da fila de forma eficiente e segura.</span></li>
+                <li class="option" data-letter="c"><span class="option-letter">c</span><span class="option-text">Ocorrerá um travamento do sistema operacional (deadlock) devido à modificação simultânea de variáveis globais.</span></li>
+                <li class="option" data-letter="d"><span class="option-letter">d</span><span class="option-text">O operador <code>++</code> na linha <code>fila[fim++]</code> não altera o valor de <code>fim</code>, mantendo o ponteiro estacionado na posição <code>0</code>.</span></li>
+                <li class="option" data-letter="e"><span class="option-letter">e</span><span class="option-text">O código lança uma exceção automática de <code>IndexOutOfBounds</code> inerente à linguagem C, protegendo o sistema.</span></li>
+              </ol>
+
+              <details class="answer">
+                <summary>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  Ver gabarito e explicação
+                  <span class="summary-hint"></span>
+                </summary>
+                <div class="answer-content">
+                  <div class="answer-key"><span class="label">Gabarito</span> <strong>a) Há uma falha lógica na condição de limite.</strong></div>
+
+                  <h4>Por que a alternativa está correta</h4>
+                  <p>Após escrever na posição <code>4</code>, o pós-incremento faz <code>fim = 5</code>. A condição <code>fim &gt; MAX</code> testa <code>5 &gt; 5</code>, que é <strong>falso</strong>; portanto <code>fim</code> permanece em <code>5</code>. O índice válido máximo é <code>4</code>. Na próxima inserção que passar pelo teste de lotação, o acesso será <code>fila[5]</code>, fora dos limites do vetor.</p>
+
+                  <div class="note-box">
+                    <p><strong>Nota de revisão:</strong> como existe o guarda <code>if (qtd == MAX) return;</code>, a chamada imediatamente seguinte é descartada enquanto a fila estiver cheia. O estouro acontece quando houver uma remoção (<code>qtd</code> volta a <code>4</code>) e uma nova inserção passar pelo guarda — aí o índice inválido <code>5</code> é usado. O defeito lógico apontado pela alternativa continua sendo o mesmo; a correção é zerar o índice ainda na quinta inserção.</p>
+                  </div>
+
+                  <h4>Correção</h4>
+                  <pre class="code"><code>void enfileirar(int valor) {
+    if (qtd == MAX) return;
+    fila[fim] = valor;
+    fim = (fim + 1) % MAX;   /* 5 % 5 = 0 */
+    qtd++;
+}</code></pre>
+                  <p>A versão com módulo zera o índice no momento certo e mantém a circularidade sem depender de um teste de limite separado.</p>
+
+                  <div class="concept-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Conceito-chave</h4>
+                    <p>A fórmula <code>fim = (fim + 1) % MAX</code> é o coração da fila circular. Erros de “um a mais” (<code>&gt;</code> em vez de <code>==</code>) são clássicos e podem causar corrupção de memória em C, sem exceção automática.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="question" id="q6" data-question="p1q6" data-type="objetiva" data-correct="b">
+            <header class="question-head">
+              <span class="question-number" aria-hidden="true">06</span>
+              <div class="question-meta">
+                <span class="badge">Objetiva</span>
+                <span class="badge badge--muted">0,5 pt</span>
+                <span class="badge badge--muted">Hash</span>
+              </div>
+              <button class="review-btn" type="button" aria-pressed="false" title="Marcar questão como revisada">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="review-label">Revisar</span>
+              </button>
+            </header>
+            <div class="question-body">
+              <div class="question-stem">
+                <p>Um desenvolvedor implementou um cache usando uma Tabela Hash com Endereçamento Aberto (Tentativa Linear). Para a operação de remoção, ele escreveu o seguinte código em C:</p>
+                <pre class="code"><code>void removerCache(TabelaHash* tabela, int idUsuario) {
+    int indice = idUsuario % tabela-&gt;capacidade;
+    /* Busca simplificada com tentativa linear */
+    while (tabela-&gt;baldes[indice] != NULL) {
+        if (tabela-&gt;baldes[indice]-&gt;id == idUsuario) {
+            free(tabela-&gt;baldes[indice]);
+            tabela-&gt;baldes[indice] = NULL;
+            return;
+        }
+        indice = (indice + 1) % tabela-&gt;capacidade;
+    }
+}</code></pre>
+                <p>Ao analisar a arquitetura do sistema em produção, qual é o problema crítico causado por esta implementação de remoção no contexto de endereçamento aberto?</p>
+              </div>
+
+              <ol class="options">
+                <li class="option" data-letter="a"><span class="option-letter">a</span><span class="option-text">Causa vazamento de memória (memory leak) porque a função <code>free</code> não limpa os campos internos da struct.</span></li>
+                <li class="option" data-letter="b"><span class="option-letter">b</span><span class="option-text">Interrompe prematuramente a cadeia de sondagem (problema do Tombstone), fazendo com que buscas futuras por outras chaves que colidiram anteriormente falhem incorretamente ao encontrar este <code>NULL</code>.</span></li>
+                <li class="option" data-letter="c"><span class="option-letter">c</span><span class="option-text">O aumento do agrupamento primário transformará a complexidade de todas as inserções futuras em estritamente <code>O(1)</code>.</span></li>
+                <li class="option" data-letter="d"><span class="option-letter">d</span><span class="option-text">Aciona um re-hashing infinito, pois o valor <code>NULL</code> exige que o sistema operacional redimensione a tabela.</span></li>
+                <li class="option" data-letter="e"><span class="option-letter">e</span><span class="option-text">Não há problemas; atribuir <code>NULL</code> ao ponteiro após o <code>free</code> é a técnica padrão, segura e recomendada para remoção em endereçamento aberto.</span></li>
+              </ol>
+
+              <details class="answer">
+                <summary>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  Ver gabarito e explicação
+                  <span class="summary-hint"></span>
+                </summary>
+                <div class="answer-content">
+                  <div class="answer-key"><span class="label">Gabarito</span> <strong>b) O <code>NULL</code> quebra a cadeia de sondagem (problema do tombstone).</strong></div>
+
+                  <h4>Por que a alternativa está correta</h4>
+                  <p>No endereçamento aberto, as colisões são resolvidas caminhando pelo vetor. Se uma chave <em>A</em> colidiu na posição 2 e foi colocada na posição 3, qualquer busca por <em>A</em> precisa passar pela posição 2. Se a posição 2 for apagada e receber <code>NULL</code>, a busca entende que a cadeia terminou e conclui, erradamente, que <em>A</em> não existe.</p>
+
+                  <pre class="diagram">Antes da remoção:
+[ NULL ][ chave A ][ chave B ][ NULL ]
+           ↑ posição 2    ↑ posição 3 (A colidiu e andou)
+
+Depois de remover uma chave na posição 2:
+[ NULL ][  NULL   ][ chave B ][ NULL ]
+                     ↑ inalcançável pela busca de A</pre>
+
+                  <p>A solução é marcar a posição como <strong>DELETED</strong> (tombstone): a busca continua a sondagem ao encontrá-la, enquanto a inserção pode reutilizá-la. Eventualmente, uma operação de rehash remove os marcadores.</p>
+
+                  <h4>Por que as outras alternativas falham</h4>
+                  <ul>
+                    <li><strong>a)</strong> O <code>free</code> libera o nó corretamente; o problema é lógico, não um vazamento por campos não limpos.</li>
+                    <li><strong>c)</strong> Agrupamento primário tende a <em>piorar</em> a complexidade, não torná-la estritamente <code>O(1)</code>.</li>
+                    <li><strong>d)</strong> <code>NULL</code> não dispara rehash automático; a tabela não sabe que houve remoção.</li>
+                    <li><strong>e)</strong> Em encadeamento separado, remover e atualizar ponteiros é normal; em endereçamento aberto, o <code>NULL</code> destrói a informação de continuidade.</li>
+                  </ul>
+
+                  <div class="concept-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Conceito-chave</h4>
+                    <p><strong>Endereçamento aberto:</strong> todos os elementos ficam no próprio vetor. A remoção não pode simplesmente virar <code>NULL</code>; use um estado <code>DELETED</code>. Alternativamente, use <strong>encadeamento separado</strong>, em que cada balde é uma lista e a remoção é feita ajustando ponteiros.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="question" id="q7" data-question="p1q7" data-type="objetiva" data-correct="d">
+            <header class="question-head">
+              <span class="question-number" aria-hidden="true">07</span>
+              <div class="question-meta">
+                <span class="badge">Objetiva</span>
+                <span class="badge badge--muted">0,5 pt</span>
+                <span class="badge badge--muted">Recursão</span>
+              </div>
+              <button class="review-btn" type="button" aria-pressed="false" title="Marcar questão como revisada">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="review-label">Revisar</span>
+              </button>
+            </header>
+            <div class="question-body">
+              <div class="question-stem">
+                <p>Durante a manutenção de um sistema, você se depara com a seguinte função recursiva que recebe a cabeça de uma Lista Simplesmente Encadeada:</p>
+                <pre class="code"><code>void processar(No* no) {
+    if (no == NULL) return;
+    processar(no-&gt;prox);
+    printf("%d ", no-&gt;valor);
+}</code></pre>
+                <p>Estruturalmente e computacionalmente, qual é a ação que esta função realiza e qual recurso subjacente ela utiliza para isso?</p>
+              </div>
+
+              <ol class="options">
+                <li class="option" data-letter="a"><span class="option-letter">a</span><span class="option-text">Imprime os elementos da lista na ordem normal de inserção, iterando sequencialmente pela RAM.</span></li>
+                <li class="option" data-letter="b"><span class="option-letter">b</span><span class="option-text">Apaga todos os nós recursivamente, atuando como um Garbage Collector otimizado.</span></li>
+                <li class="option" data-letter="c"><span class="option-letter">c</span><span class="option-text">Entra em um loop infinito, causando o travamento (stack overflow) imediato, independentemente do tamanho da lista.</span></li>
+                <li class="option" data-letter="d"><span class="option-letter">d</span><span class="option-text">Utiliza a Pilha de Chamadas (Call Stack) do sistema operacional para imprimir os elementos da lista em ordem inversa (do último para o primeiro).</span></li>
+                <li class="option" data-letter="e"><span class="option-letter">e</span><span class="option-text">Imprime apenas o valor do último nó da lista, ignorando completamente os nós anteriores durante o retorno.</span></li>
+              </ol>
+
+              <details class="answer">
+                <summary>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  Ver gabarito e explicação
+                  <span class="summary-hint"></span>
+                </summary>
+                <div class="answer-content">
+                  <div class="answer-key"><span class="label">Gabarito</span> <strong>d) A função usa a call stack para imprimir a lista em ordem inversa.</strong></div>
+
+                  <h4>Por que a alternativa está correta</h4>
+                  <p>Note a ordem das linhas: a chamada recursiva ocorre <strong>antes</strong> do <code>printf</code>. A função desce até o último nó, e só na volta (quando cada chamada retorna) imprime o valor. Como as chamadas retornam na ordem inversa, os valores saem do último para o primeiro.</p>
+
+                  <pre class="diagram">Lista: 10 → 20 → 30 → NULL
+
+processar(10) chama processar(20)
+  processar(20) chama processar(30)
+    processar(30) chama processar(NULL) → retorna
+    imprime 30
+  imprime 20
+imprime 10
+
+Saída: 30 20 10</pre>
+
+                  <p>Custo: <code>O(n)</code> de tempo e <code>O(n)</code> de memória na pilha de chamadas. Em listas muito longas, isso pode causar <em>stack overflow</em>.</p>
+
+                  <h4>Por que as outras alternativas falham</h4>
+                  <ul>
+                    <li><strong>a)</strong> Para imprimir na ordem normal, o <code>printf</code> viria antes da chamada recursiva.</li>
+                    <li><strong>b)</strong> Não há <code>free</code> nem alteração de ponteiros; nenhum nó é apagado.</li>
+                    <li><strong>c)</strong> A base <code>no == NULL</code> encerra a recursão; não é loop infinito.</li>
+                    <li><strong>e)</strong> O <code>printf</code> está fora do <code>if</code>, então todos os nós são impressos na volta.</li>
+                  </ul>
+
+                  <div class="concept-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Conceito-chave</h4>
+                    <p><strong>Recursão e pilha de chamadas:</strong> cada chamada empilha um quadro com parâmetros e endereço de retorno. O padrão “chamar primeiro, processar depois” gera pós-ordem / ordem inversa. O padrão “processar primeiro, chamar depois” gera pré-ordem / ordem normal.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="question" id="q8" data-question="p1q8" data-type="objetiva" data-correct="c">
+            <header class="question-head">
+              <span class="question-number" aria-hidden="true">08</span>
+              <div class="question-meta">
+                <span class="badge">Objetiva</span>
+                <span class="badge badge--muted">0,5 pt</span>
+                <span class="badge badge--muted">Ponteiros</span>
+              </div>
+              <button class="review-btn" type="button" aria-pressed="false" title="Marcar questão como revisada">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="review-label">Revisar</span>
+              </button>
+            </header>
+            <div class="question-body">
+              <div class="question-stem">
+                <p>Ao revisar o código de um estagiário para a remoção do primeiro elemento de uma Lista Simplesmente Encadeada, você encontra a seguinte função:</p>
+                <pre class="code"><code>void removerPrimeiro(No* cabeca) {
+    if (cabeca == NULL) return;
+    No* temp = cabeca;
+    cabeca = cabeca-&gt;prox;
+    free(temp);
+}</code></pre>
+                <p>Qual é o comportamento prático desse código caso seja executado no programa principal chamando <code>removerPrimeiro(minhaLista);</code>?</p>
+              </div>
+
+              <ol class="options">
+                <li class="option" data-letter="a"><span class="option-letter">a</span><span class="option-text">Remove corretamente o primeiro nó e atualiza o ponteiro <code>minhaLista</code> na função principal para o próximo elemento.</span></li>
+                <li class="option" data-letter="b"><span class="option-letter">b</span><span class="option-text">A função <code>free(temp)</code> causará um erro de compilação, pois <code>temp</code> é apenas uma cópia superficial (shallow copy).</span></li>
+                <li class="option" data-letter="c"><span class="option-letter">c</span><span class="option-text">O ponteiro <code>minhaLista</code> no escopo da função principal não é atualizado (pois foi passado por valor), transformando-se em um “dangling pointer” que aponta para uma área de memória liberada.</span></li>
+                <li class="option" data-letter="d"><span class="option-letter">d</span><span class="option-text">Gera uma falha de segmentação imediata na linha <code>cabeca = cabeca-&gt;prox</code>, pois <code>cabeca</code> perdeu a referência.</span></li>
+                <li class="option" data-letter="e"><span class="option-letter">e</span><span class="option-text">O nó não é realmente removido da RAM; apenas os dados internos são apagados, mantendo a estrutura conectada.</span></li>
+              </ol>
+
+              <details class="answer">
+                <summary>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  Ver gabarito e explicação
+                  <span class="summary-hint"></span>
+                </summary>
+                <div class="answer-content">
+                  <div class="answer-key"><span class="label">Gabarito</span> <strong>c) O ponteiro do chamador não é atualizado e vira um dangling pointer.</strong></div>
+
+                  <h4>Por que a alternativa está correta</h4>
+                  <p>Em C, argumentos são passados por valor. A função recebe uma <strong>cópia</strong> do ponteiro <code>minhaLista</code>. Alterar <code>cabeca</code> dentro da função só muda a cópia local; <code>minhaLista</code> continua apontando para o nó antigo. Como esse nó foi liberado com <code>free</code>, o ponteiro do programa principal fica “pendurado” (<em>dangling pointer</em>). Qualquer acesso posterior é comportamento indefinido.</p>
+
+                  <h4>Como corrigir</h4>
+                  <p>Há duas abordagens comuns: retornar a nova cabeça ou receber o endereço do ponteiro (ponteiro para ponteiro).</p>
+
+                  <pre class="code"><code>/* Versão 1: retorna a nova cabeça */
+No* removerPrimeiro(No* cabeca) {
+    if (cabeca == NULL) return NULL;
+    No* temp = cabeca;
+    cabeca = cabeca-&gt;prox;
+    free(temp);
+    return cabeca;
+}
+
+/* chamada */
+minhaLista = removerPrimeiro(minhaLista);</code></pre>
+
+                  <pre class="code"><code>/* Versão 2: ponteiro para ponteiro */
+void removerPrimeiro(No** cabeca) {
+    if (*cabeca == NULL) return;
+    No* temp = *cabeca;
+    *cabeca = (*cabeca)-&gt;prox;
+    free(temp);
+}
+
+/* chamada */
+removerPrimeiro(&amp;minhaLista);</code></pre>
+
+                  <h4>Por que as outras alternativas falham</h4>
+                  <ul>
+                    <li><strong>a)</strong> A atualização não chega ao chamador; o ponteiro foi passado por valor.</li>
+                    <li><strong>b)</strong> Não há erro de compilação; <code>temp</code> é uma cópia do ponteiro, o que é perfeitamente válido.</li>
+                    <li><strong>d)</strong> A linha é executada normalmente: <code>cabeca</code> local ainda aponta para o primeiro nó válido.</li>
+                    <li><strong>e)</strong> O <code>free</code> devolve o bloco à memória; o nó deixa de existir, mas o ponteiro do chamador continua apontando para ele.</li>
+                  </ul>
+
+                  <div class="concept-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Conceito-chave</h4>
+                    <p>Para modificar a cabeça de uma lista dentro de uma função, você precisa de acesso ao ponteiro do chamador: ou devolve o novo valor, ou passa <code>No**</code>. Esse é um dos erros mais cobrados em provas de C.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+        </section>
+
+        <section class="question-section" data-question-section>
+          <div class="section-heading section-heading--compact">
+            <div>
+              <h2>Questões discursivas</h2>
+              <p>9 e 10 · resolução oficial comentada</p>
+            </div>
+            <span class="badge badge--muted">3,0 pontos</span>
+          </div>
+
+          <article class="question question--discursive" id="q9" data-question="p1q9" data-type="discursiva">
+            <header class="question-head">
+              <span class="question-number" aria-hidden="true">09</span>
+              <div class="question-meta">
+                <span class="badge badge--green">Discursiva</span>
+                <span class="badge badge--muted">1,5 pt</span>
+                <span class="badge badge--muted">Hash · encadeamento</span>
+              </div>
+              <button class="review-btn" type="button" aria-pressed="false" title="Marcar questão como revisada">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="review-label">Revisar</span>
+              </button>
+            </header>
+            <div class="question-body">
+              <div class="question-stem">
+                <p>Um desenvolvedor implementou uma Tabela Hash com Encadeamento Separado para armazenar usuários. Considere a função de inserção abaixo:</p>
+                <pre class="code"><code>void inserir(TabelaHash* t, int chave) {
+    int indice = chave % t-&gt;capacidade;
+    No* novo = malloc(sizeof(No));
+    novo-&gt;chave = chave;
+    novo-&gt;prox = t-&gt;baldes[indice]-&gt;prox;
+    t-&gt;baldes[indice] = novo;
+}</code></pre>
+              </div>
+
+              <details class="answer">
+                <summary>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  Ver resolução comentada
+                  <span class="summary-hint"></span>
+                </summary>
+                <div class="answer-content">
+                  <div class="subquestion">
+                    <h4><span class="sub-label">A</span> Explique qual problema pode ocorrer ao inserir uma chave em um balde inicialmente vazio.</h4>
+                    <div class="solution">
+                      <p>Quando o balde está vazio, <code>t-&gt;baldes[indice]</code> vale <code>NULL</code>. A linha <code>novo-&gt;prox = t-&gt;baldes[indice]-&gt;prox;</code> tenta acessar <code>NULL-&gt;prox</code>, causando <strong>falha de segmentação</strong> (segmentation fault) e encerrando o programa.</p>
+                      <p>O correto é apontar o novo nó para a cabeça atual do balde, que pode ser <code>NULL</code>:</p>
+                      <pre class="code"><code>novo-&gt;prox = t-&gt;baldes[indice];</code></pre>
+                    </div>
+                  </div>
+
+                  <div class="subquestion">
+                    <h4><span class="sub-label">B</span> Com capacidade 11 e balde contendo <code>[20, 31, 42]</code>, descreva a estrutura após inserir a chave 53 usando o código original.</h4>
+                    <div class="solution">
+                      <p>Como <code>53 % 11 = 9</code>, a chave cai no mesmo balde de 20, 31 e 42. O código faz:</p>
+                      <ol>
+                        <li><code>novo-&gt;prox</code> recebe <code>t-&gt;baldes[9]-&gt;prox</code>, que aponta para o nó <code>31</code> (ignorando o nó <code>20</code>).</li>
+                        <li><code>t-&gt;baldes[9]</code> passa a apontar para o novo nó <code>53</code>.</li>
+                      </ol>
+                      <pre class="diagram">Antes:  baldes[9] → 20 → 31 → 42 → NULL
+
+Depois: baldes[9] → 53 → 31 → 42 → NULL
+                     ↑
+              20 ficou inacessível (memory leak)</pre>
+                      <p>Resultado: a lista fica <strong>[53, 31, 42]</strong>. O nó 20 é perdido, gerando vazamento de memória.</p>
+                    </div>
+                  </div>
+
+                  <div class="subquestion">
+                    <h4><span class="sub-label">C</span> Escreva o código corrigido mantendo a inserção no início da lista.</h4>
+                    <div class="solution">
+                      <pre class="code"><code>void inserir(TabelaHash* t, int chave) {
+    int indice = chave % t-&gt;capacidade;
+    No* novo = (No*) malloc(sizeof(No));
+    if (novo == NULL) return;
+
+    novo-&gt;chave = chave;
+    novo-&gt;prox = t-&gt;baldes[indice]; /* cabeça atual, ou NULL */
+    t-&gt;baldes[indice] = novo;       /* atualiza a cabeça */
+}</code></pre>
+                      <p>A inserção no início é <code>O(1)</code>: não é preciso percorrer a lista. A busca e a remoção, porém, custam <code>O(tamanho da cadeia)</code> no pior caso.</p>
+                    </div>
+                  </div>
+
+                  <div class="concept-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Conceito-chave</h4>
+                    <p><strong>Encadeamento separado:</strong> cada balde aponta para uma lista de colisões. A cabeça pode ser <code>NULL</code>. Ao inserir no início, o novo nó aponta para a cabeça antiga e vira a nova cabeça. Nunca dereferencie a cabeça antes de verificar se ela existe.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="question question--discursive" id="q10" data-question="p1q10" data-type="discursiva">
+            <header class="question-head">
+              <span class="question-number" aria-hidden="true">10</span>
+              <div class="question-meta">
+                <span class="badge badge--green">Discursiva</span>
+                <span class="badge badge--muted">1,5 pt</span>
+                <span class="badge badge--muted">Fila dinâmica</span>
+              </div>
+              <button class="review-btn" type="button" aria-pressed="false" title="Marcar questão como revisada">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="review-label">Revisar</span>
+              </button>
+            </header>
+            <div class="question-body">
+              <div class="question-stem">
+                <p>Sistemas modernos como processadores de e-mail operam com o padrão Producer-Consumer. O sistema recebe tarefas e as coloca em uma “Fila de Tarefas”. Processos trabalhadores (Workers) removem as tarefas dessa estrutura e as executam.</p>
+              </div>
+
+              <details class="answer">
+                <summary>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  Ver resolução comentada
+                  <span class="summary-hint"></span>
+                </summary>
+                <div class="answer-content">
+                  <div class="subquestion">
+                    <h4><span class="sub-label">A</span> Defina em C a estrutura <code>Tarefa</code>, o nó da fila e a fila dinâmica. A tarefa deve ter <code>idTarefa</code> e <code>tempoExecucao</code> (inteiros).</h4>
+                    <div class="solution">
+                      <pre class="code"><code>typedef struct Tarefa {
+    int idTarefa;
+    int tempoExecucao;
+} Tarefa;
+
+typedef struct NoFila {
+    Tarefa dado;
+    struct NoFila* prox;
+} NoFila;
+
+typedef struct FilaTask {
+    NoFila* inicio;
+    NoFila* fim;
+} FilaTask;</code></pre>
+                      <p>A fila guarda ponteiros para o início (próximo a sair) e para o fim (último a entrar). Essa escolha permite enfileirar e desenfileirar em <code>O(1)</code>.</p>
+                    </div>
+                  </div>
+
+                  <div class="subquestion">
+                    <h4><span class="sub-label">B</span> Escreva as funções <code>criarFilaTask</code> e <code>despacharTarefa</code>.</h4>
+                    <div class="solution">
+                      <pre class="code"><code>FilaTask* criarFilaTask() {
+    FilaTask* f = (FilaTask*) malloc(sizeof(FilaTask));
+    if (f != NULL) {
+        f-&gt;inicio = NULL;
+        f-&gt;fim = NULL;
+    }
+    return f;
+}
+
+void despacharTarefa(FilaTask* f, int id, int tempo) {
+    if (f == NULL) return;
+
+    NoFila* novo = (NoFila*) malloc(sizeof(NoFila));
+    if (novo == NULL) return;
+
+    novo-&gt;dado.idTarefa = id;
+    novo-&gt;dado.tempoExecucao = tempo;
+    novo-&gt;prox = NULL;
+
+    if (f-&gt;fim == NULL) {       /* fila vazia */
+        f-&gt;inicio = novo;
+    } else {
+        f-&gt;fim-&gt;prox = novo;
+    }
+    f-&gt;fim = novo;
+}</code></pre>
+                      <p>O caso da fila vazia é especial: <code>inicio</code> e <code>fim</code> precisam apontar para o mesmo nó. Nas demais inserções, o novo nó entra depois do antigo <code>fim</code>.</p>
+                    </div>
+                  </div>
+
+                  <div class="subquestion">
+                    <h4><span class="sub-label">C</span> Implemente <code>int tempoTotalPendente(FilaTask* f)</code>.</h4>
+                    <div class="solution">
+                      <pre class="code"><code>int tempoTotalPendente(FilaTask* f) {
+    if (f == NULL || f-&gt;inicio == NULL) {
+        return 0;
+    }
+
+    int soma = 0;
+    NoFila* atual = f-&gt;inicio;
+    while (atual != NULL) {
+        soma += atual-&gt;dado.tempoExecucao;
+        atual = atual-&gt;prox;
+    }
+    return soma;
+}</code></pre>
+                      <p>A função percorre a fila uma vez, em <code>O(n)</code>, sem removê-la. Note que ela deve funcionar mesmo com a fila vazia, retornando <code>0</code>.</p>
+                    </div>
+                  </div>
+
+                  <div class="subquestion">
+                    <h4><span class="sub-label">D</span> Explique a vulnerabilidade da Fila Dinâmica em um DDoS de 1 milhão de tarefas, comparada a uma Fila Estática Circular.</h4>
+                    <div class="solution">
+                      <p>A fila dinâmica chama <code>malloc</code> a cada tarefa, sem limite máximo. Um pico massivo pode esgotar a RAM do servidor, provocando <em>Out of Memory</em> e o encerramento do processo (OOM Kill) ou o travamento geral do sistema.</p>
+                      <p>A fila estática circular tem capacidade fixa <code>MAX</code>. Ao encher, as novas requisições são rejeitadas ou descartadas (por exemplo, HTTP 429), preservando a memória e a estabilidade do servidor. É o princípio de <strong>backpressure</strong>: é melhor recusar do que quebrar.</p>
+                      <div class="concept-box">
+                        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Conceito-chave</h4>
+                        <p><strong>Fila limitada + backpressure:</strong> em sistemas produtor-consumidor, definir um teto de fila e rejeitar o excesso é uma decisão de arquitetura. A fila dinâmica é flexível, mas precisa de limites e monitoramento para não virar um vetor de negação de serviço.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+        </section>
+
+        <div class="empty-state" data-empty-state hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <strong>Nenhuma questão encontrada</strong>
+          <p>Tente outro termo ou selecione o filtro “Todas”.</p>
+        </div>
+
+        <div class="page-nav">
+          <a href="index.html">
+            <small>Voltar</small>
+            <strong>Página inicial</strong>
+          </a>
+          <a class="next" href="prova2.html">
+            <small>Próxima</small>
+            <strong>Prova 2 · Árvores e ordenação</strong>
+          </a>
+        </div>
+      </main>
+
+      <aside class="exam-sidebar" aria-label="Resumo da Prova 1">
+        <div class="sidebar-card sidebar-card--answers">
+          <h2>Gabarito rápido</h2>
+          <table class="answer-table">
+            <thead>
+              <tr><th scope="col">Questão</th><th scope="col">Resposta</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><a href="#q1" aria-label="Ver questão 1">a</a></td></tr>
+              <tr><td>2</td><td><a href="#q2" aria-label="Ver questão 2">d</a></td></tr>
+              <tr><td>3</td><td><a href="#q3" aria-label="Ver questão 3">e</a></td></tr>
+              <tr><td>4</td><td><a href="#q4" aria-label="Ver questão 4">e</a></td></tr>
+              <tr><td>5</td><td><a href="#q5" aria-label="Ver questão 5">a</a></td></tr>
+              <tr><td>6</td><td><a href="#q6" aria-label="Ver questão 6">b</a></td></tr>
+              <tr><td>7</td><td><a href="#q7" aria-label="Ver questão 7">d</a></td></tr>
+              <tr><td>8</td><td><a href="#q8" aria-label="Ver questão 8">c</a></td></tr>
+              <tr><td>9</td><td><a href="#q9" aria-label="Ver questão 9">ver</a></td></tr>
+              <tr><td>10</td><td><a href="#q10" aria-label="Ver questão 10">ver</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sidebar-card">
+          <h2>Nesta prova</h2>
+          <nav class="quick-nav" aria-label="Atalhos da prova">
+            <a href="#q1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Questões objetivas</a>
+            <a href="#q9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Questões discursivas</a>
+            <a href="conteudo.html#listas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Guia: listas</a>
+            <a href="conteudo.html#pilhas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Guia: pilhas</a>
+            <a href="conteudo.html#filas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Guia: filas</a>
+            <a href="conteudo.html#hash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Guia: hash</a>
+          </nav>
+        </div>
+
+        <div class="sidebar-cta">
+          <h2>Precisa revisar a teoria?</h2>
+          <p>O guia de conteúdo explica cada estrutura com complexidades, diagramas e exemplos de código.</p>
+          <a class="btn btn--soft btn--sm" href="conteudo.html">Abrir guia de conteúdo</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">{ }</span>
+            <span class="brand-text">EDA<span class="brand-dot">.</span>Resoluções<small>Estrutura de Dados</small></span>
+          </a>
+          <p>Gabaritos comentados, conceitos e revisão para as provas de Estrutura de Dados. Material de estudo independente.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Provas</h2>
+          <a href="prova1.html">1º Bimestre</a>
+          <a href="prova2.html">2º Bimestre</a>
+          <a href="conteudo.html">Guia de conteúdo</a>
+        </div>
+        <div class="footer-col">
+          <h2>Temas</h2>
+          <a href="conteudo.html#listas">Listas</a>
+          <a href="conteudo.html#hash">Hash</a>
+          <a href="conteudo.html#avl">AVL</a>
+          <a href="conteudo.html#ordenacao">Ordenação</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> EDA · Resoluções. Feito para estudar melhor.</p>
+        <p>Conteúdo baseado nas provas e no gabarito fornecidos.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

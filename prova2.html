@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prova 2 · Árvores, AVL, ordenação e busca — EDA</title>
+  <meta name="description" content="Resolução comentada da Prova 2 de Estrutura de Dados: árvores binárias, percursos, ABB, remoção pelo sucessor, rotações AVL, Merge Sort e busca binária.">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("eda:theme");
+        var theme = stored ? JSON.parse(stored) : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+      } catch (error) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="EDA Gabaritos comentados — início">
+        <span class="brand-mark" aria-hidden="true">{ }</span>
+        <span class="brand-text">EDA<span class="brand-dot">.</span>Resoluções<small>Estrutura de Dados</small></span>
+      </a>
+
+      <nav class="site-nav" id="menu-principal" data-nav aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="prova1.html">1º Bimestre</a>
+        <a href="prova2.html">2º Bimestre</a>
+        <a href="conteudo.html">Conteúdo</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema" title="Alternar tema">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Trilha de navegação">
+          <a href="index.html">Início</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span aria-current="page">Prova 2</span>
+        </nav>
+
+        <div class="page-hero-grid">
+          <div>
+            <span class="eyebrow">2º Bimestre · Prova 02</span>
+            <h1>Árvores, AVL, ordenação e busca binária</h1>
+            <p>Onze questões resolvidas com percursos desenhados, rotações passo a passo e a lógica da busca binária. O foco aqui é enxergar a estrutura, não decorar a resposta.</p>
+            <div class="meta-row">
+              <span class="meta-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                8 objetivas
+              </span>
+              <span class="meta-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+                3 discursivas
+              </span>
+              <span class="meta-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                ± 60 min de revisão
+              </span>
+            </div>
+          </div>
+
+          <div class="progress-card">
+            <div class="progress-top">
+              <span class="progress-label">Seu progresso</span>
+              <strong data-progress-text>0 de 11 revisadas</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Questões revisadas da Prova 2" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-fill" data-progress-bar></div>
+            </div>
+            <p>Marque cada questão como revisada ao terminar. O progresso fica salvo neste navegador.</p>
+            <button class="btn btn--ghost btn--sm" type="button" data-reset-progress>Zerar progresso</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container exam-layout">
+      <main class="exam-main">
+        <section class="question-section" data-question-section>
+          <div class="section-heading section-heading--compact">
+            <div>
+              <h2>Questões objetivas</h2>
+              <p>1 a 8 · 0,5 ponto cada</p>
+            </div>
+            <span class="badge badge--muted">gabarito oficial</span>
+          </div>
+
+          <div class="toolbar">
+            <div class="filter-chips" role="group" aria-label="Filtrar questões">
+              <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Todas <span>11</span></button>
+              <button class="chip" type="button" data-filter="objetiva" aria-pressed="false">Objetivas <span>8</span></button>
+              <button class="chip" type="button" data-filter="discursiva" aria-pressed="false">Discursivas <span>3</span></button>
+              <button class="chip" type="button" data-filter="pending" aria-pressed="false">Não revisadas</button>
+            </div>
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <span class="sr-only">Buscar nas questões</span>
+              <input type="search" data-search placeholder="Buscar no enunciado...">
+            </label>
+          </div>
+
+          <p class="filter-status" data-filter-status aria-live="polite">11 questões com gabarito e explicação.</p>
+
+          <article class="question" id="q1" data-question="p2q1" data-type="objetiva" data-correct="c">
+            <header class="question-head">
+              <span class="question-number" aria-hidden="true">01</span>
+              <div class="question-meta">
+                <span class="badge">Objetiva</span>
+                <span class="badge badge--muted">0,5 pt</span>
+                <span class="badge badge--muted">Árvores</span>
+              </div>
+              <button class="review-btn" type="button" aria-pressed="false" title="Marcar questão como revisada">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="review-label">Revisar</span>
+              </button>
+            </header>
+            <div class="question-body">
+              <div class="question-stem">
+                <p>Considere que a raiz de uma árvore binária está no nível 0 e que possui altura igual a 5. Assinale a alternativa que contém o número máximo de nós que ela pode possuir.</p>
+              </div>
+
+              <ol class="options">
+                <li class="option" data-letter="a"><span class="option-letter">a</span><span class="option-text">31 nós.</span></li>
+                <li class="option" data-letter="b"><span class="option-letter">b</span><span class="option-text">32 nós.</span></li>
+                <li class="option" data-letter="c"><span class="option-letter">c</span><span class="option-text">63 nós.</span></li>
+                <li class="option" data-letter="d"><span class="option-letter">d</span><span class="option-text">64 nós.</span></li>
+              </ol>
+
+              <details class="answer">
+                <summary>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  Ver gabarito e explicação
+                  <span class="summary-hint"></span>
+                </summary>
+                <div class="answer-content">
+                  <div class="answer-key"><span class="label">Gabarito</span> <strong>c) 63 nós.</strong></div>
+
+                  <h4>Por que a alternativa está correta</h4>
+                  <p>Com a raiz no nível 0 e altura 5, a árvore tem os níveis 0, 1, 2, 3, 4 e 5 — seis níveis. O número máximo de nós de uma árvore binária é a soma de uma progressão geométrica: <code>2⁰ + 2¹ + 2² + 2³ + 2⁴ + 2⁵ = 63</code>.</p>
+                  <p>A fórmula geral é <code>2^(h + 1) − 1</code>. Para <code>h = 5</code>: <code>2⁶ − 1 = 64 − 1 = 63</code>.</p>
+
+                  <div class="table-wrap">
+                    <table class="data">
+                      <thead><tr><th>Nível</th><th>Máximo de nós</th><th>Acumulado</th></tr></thead>
+                      <tbody>
+                        <tr><td>0</td><td>1</td><td>1</td></tr>
+                        <tr><td>1</td><td>2</td><td>3</td></tr>
+                        <tr><td>2</td><td>4</td><td>7</td></tr>
+                        <tr><td>3</td><td>8</td><td>15</td></tr>
+                        <tr><td>4</td><td>16</td><td>31</td></tr>
+                        <tr><td>5</td><td>32</td><td><strong>63</strong></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <h4>Por que as outras alternativas falham</h4>
+                  <ul>
+                    <li><strong>a) 31</strong> é o máximo com altura 4 (níveis 0 a 4).</li>
+                    <li><strong>b) 32</strong> é apenas o número de nós do último nível.</li>
+                    <li><strong>d) 64</strong> é <code>2⁶</code>, esquecendo de subtrair 1.</li>
+                  </ul>
+
+                  <div class="concept-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Conceito-chave</h4>
+                    <p><strong>Altura x nível:</strong> se a raiz está no nível 0, uma árvore de altura <code>h</code> tem <code>h + 1</code> níveis. A árvore binária cheia com <code>h</code> níveis tem <code>2^h − 1</code> nós. Cuidado com a convenção adotada pela prova.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="question" id="q2" data-question="p2q2" data-type="objetiva" data-correct="b">
+            <header class="question-head">
+              <span class="question-number" aria-hidden="true">02</span>
+              <div class="question-meta">
+                <span class="badge">Objetiva</span>
+                <span class="badge badge--muted">0,5 pt</span>
+                <span class="badge badge--muted">Percursos</span>
+              </div>
+              <button class="review-btn" type="button" aria-pressed="false" title="Marcar questão como revisada">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="review-label">Revisar</span>
+              </button>
+            </header>
+            <div class="question-body">
+              <div class="question-stem">
+                <p>Considere os percursos abaixo de uma árvore binária cujos valores são distintos e analise as afirmações.</p>
+                <ul>
+                  <li><strong>Pré-ordem:</strong> A, B, D, E, C, F</li>
+                  <li><strong>Em ordem:</strong> D, B, E, A, C, F</li>
+                </ul>
+                <p>I. O nó A é a raiz da árvore.<br>
+                II. Os nós D e E são, respectivamente, os filhos esquerdo e direito de B.<br>
+                III. O nó F é filho esquerdo de C.<br>
+                IV. O percurso pós-ordem da árvore é D, E, B, F, C, A.</p>
+                <p>É correto apenas o que se afirma em:</p>
+              </div>
+
+              <ol class="options">
+                <li class="option" data-letter="a"><span class="option-letter">a</span><span class="option-text">I e III.</span></li>
+                <li class="option" data-letter="b"><span class="option-letter">b</span><span class="option-text">I, II e IV.</span></li>
+                <li class="option" data-letter="c"><span class="option-letter">c</span><span class="option-text">II, III e IV.</span></li>
+                <li class="option" data-letter="d"><span class="option-letter">d</span><span class="option-text">I, II e III.</span></li>
+              </ol>
+
+              <details class="answer">
+                <summary>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  Ver gabarito e explicação
+                  <span class="summary-hint"></span>
+                </summary>
+                <div class="answer-content">
+                  <div class="answer-key"><span class="label">Gabarito</span> <strong>b) I, II e IV.</strong></div>
+
+                  <h4>Reconstruindo a árvore</h4>
+                  <p>Na pré-ordem, o primeiro nó é sempre a raiz: <strong>A</strong>. Na em ordem, tudo o que aparece à esquerda de A pertence à subárvore esquerda: <code>D, B, E</code>. Tudo o que aparece à direita pertence à subárvore direita: <code>C, F</code>.</p>
+                  <p>Na subárvore esquerda, a pré-ordem é <code>B, D, E</code>; logo B é a raiz, e a em ordem <code>D, B, E</code> mostra D à esquerda e E à direita. Na subárvore direita, a pré-ordem é <code>C, F</code>; C é a raiz e, na em ordem <code>C, F</code>, F está à direita de C.</p>
+
+                  <pre class="diagram">        A
+       / \
+      B   C
+     / \   \
+    D   E   F</pre>
+
+                  <h4>Verificando cada afirmação</h4>
+                  <ul>
+                    <li><strong>I — verdadeira:</strong> A é o primeiro nó da pré-ordem.</li>
+                    <li><strong>II — verdadeira:</strong> D e E são os filhos esquerdo e direito de B.</li>
+                    <li><strong>III — falsa:</strong> F é filho <strong>direito</strong> de C, não esquerdo.</li>
+                    <li><strong>IV — verdadeira:</strong> pós-ordem é esquerda, direita, raiz: <code>D, E, B, F, C, A</code>.</li>
+                  </ul>
+
+                  <div class="concept-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Conceito-chave</h4>
+                    <p><strong>Pré-ordem + em ordem</strong> permitem reconstruir uma árvore binária com valores distintos: a pré-ordem dá a raiz, e a em ordem divide as subárvores. A pós-ordem é calculada depois: esquerda, direita, raiz.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="question" id="q3" data-question="p2q3" data-type="objetiva" data-correct="b">
+            <header class="question-head">
+              <span class="question-number" aria-hidden="true">03</span>
+              <div class="question-meta">
+                <span class="badge">Objetiva</span>
+                <span class="badge badge--muted">0,5 pt</span>
+                <span class="badge badge--muted">ABB</span>
+              </div>
+              <button class="review-btn" type="button" aria-pressed="false" title="Marcar questão como revisada">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="review-label">Revisar</span>
+              </button>
+            </header>
+            <div class="question-body">
+              <div class="question-stem">
+                <p>Analise as afirmações sobre uma Árvore Binária de Busca (ABB).</p>
+                <p>I. As chaves da subárvore esquerda de um nó são menores que a chave desse nó.<br>
+                II. As chaves da subárvore direita de um nó são maiores que a chave desse nó.<br>
+                III. O percurso em ordem produz as chaves em ordem crescente.<br>
+                IV. O percurso pré-ordem sempre produz as chaves em ordem crescente.</p>
+                <p>É correto apenas o que se afirma em:</p>
+              </div>
+
+              <ol class="options">
+                <li class="option" data-letter="a"><span class="option-letter">a</span><span class="option-text">I e II.</span></li>
+                <li class="option" data-letter="b"><span class="option-letter">b</span><span class="option-text">I, II e III.</span></li>
+                <li class="option" data-letter="c"><span class="option-letter">c</span><span class="option-text">I, III e IV.</span></li>
+                <li class="option" data-letter="d"><span class="option-letter">d</span><span class="option-text">II, III e IV.</span></li>
+              </ol>
+
+              <details class="answer">
+                <summary>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  Ver gabarito e explicação
+                  <span class="summary-hint"></span>
+                </summary>
+                <div class="answer-content">
+                  <div class="answer-key"><span class="label">Gabarito</span> <strong>b) I, II e III.</strong></div>
+
+                  <h4>Por que as afirmações I, II e III são verdadeiras</h4>
+                  <p>A propriedade fundamental da ABB é: para todo nó, todas as chaves da subárvore esquerda são menores e todas as da subárvore direita são maiores. Isso vale recursivamente, não apenas para os filhos diretos.</p>
+                  <p>Percorrer em ordem (esquerda, raiz, direita) visita os nós exatamente nessa sequência crescente. É por isso que a em ordem de uma ABB é usada para listar as chaves ordenadas.</p>
+
+                  <pre class="diagram">        50
+       /  \
+     30    70
+    /  \  /  \
+   20  40 60  80
+
+Em ordem: 20, 30, 40, 50, 60, 70, 80  ✓ crescente
+Pré-ordem: 50, 30, 20, 40, 70, 60, 80  ✗ não ordenada</pre>
+
+                  <h4>Por que a IV é falsa</h4>
+                  <p>A pré-ordem visita a raiz antes das subárvores. Como a raiz não é necessariamente o menor valor, a sequência não é crescente. No exemplo acima, começa em 50 e depois desce para 30 e 20.</p>
+
+                  <div class="concept-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Conceito-chave</h4>
+                    <p><strong>ABB:</strong> busca, inserção e remoção custam <code>O(h)</code>, em que <code>h</code> é a altura. Em uma árvore balanceada, <code>h = O(log n)</code>; no pior caso (uma lista encadeada), <code>h = O(n)</code>.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="question" id="q4" data-question="p2q4" data-type="objetiva" data-correct="b">
+            <header class="question-head">
+              <span class="question-number" aria-hidden="true">04</span>
+              <div class="question-meta">
+                <span class="badge">Objetiva</span>
+                <span class="badge badge--muted">0,5 pt</span>
+                <span class="badge badge--muted">Remoção em ABB</span>
+              </div>
+              <button class="review-btn" type="button" aria-pressed="false" title="Marcar questão como revisada">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="review-label">Revisar</span>
+              </button>
+            </header>
+            <div class="question-body">
+              <div class="question-stem">
+                <p>Considere a seguinte Árvore Binária de Busca:</p>
+                <pre class="diagram">        50
+       /  \
+     30    75
+    /  \  /  \
+   20  40 60  90
+      /    \
+     35     65</pre>
+                <p>Deseja-se remover o nó de valor 50, utilizando o sucessor em ordem para realizar a substituição. Qual procedimento mantém corretamente as propriedades da ABB?</p>
+              </div>
+
+              <ol class="options">
+                <li class="option" data-letter="a"><span class="option-letter">a</span><span class="option-text">Substituir 50 por 40 e ligar 35 como filho direito de 30.</span></li>
+                <li class="option" data-letter="b"><span class="option-letter">b</span><span class="option-text">Substituir 50 por 60, remover o nó que originalmente continha 60 e ligar 65 como filho esquerdo de 75.</span></li>
+                <li class="option" data-letter="c"><span class="option-letter">c</span><span class="option-text">Substituir 50 por 65 e remover toda a antiga subárvore direita de 60.</span></li>
+                <li class="option" data-letter="d"><span class="option-letter">d</span><span class="option-text">Substituir 50 por 75 e ligar 60 como filho direito de 40.</span></li>
+              </ol>
+
+              <details class="answer">
+                <summary>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  Ver gabarito e explicação
+                  <span class="summary-hint"></span>
+                </summary>
+                <div class="answer-content">
+                  <div class="answer-key"><span class="label">Gabarito</span> <strong>b) Substituir 50 por 60 e religar 65 como filho esquerdo de 75.</strong></div>
+
+                  <h4>Por que a alternativa está correta</h4>
+                  <p>O <strong>sucessor em ordem</strong> de um nó é o menor valor da sua subárvore direita — o próximo valor na sequência crescente. A em ordem da árvore é <code>20, 30, 35, 40, 50, 60, 65, 75, 90</code>; o sucessor de 50 é <strong>60</strong>.</p>
+                  <p>O procedimento é: copiar o valor 60 para o nó que ocupava 50 e remover o nó original 60. Como 60 tem um filho à direita (65), esse filho assume o lugar de 60 como filho esquerdo de 75.</p>
+
+                  <pre class="diagram">Depois da remoção:
+
+        60
+       /  \
+     30    75
+    /  \  /  \
+   20  40 65  90
+      /
+     35</pre>
+
+                  <p>A sequência em ordem continua crescente: <code>20, 30, 35, 40, 60, 65, 75, 90</code>. As propriedades da ABB foram preservadas.</p>
+
+                  <h4>Regra geral de remoção</h4>
+                  <ul>
+                    <li><strong>Nó folha:</strong> simplesmente remove.</li>
+                    <li><strong>Um filho:</strong> o filho ocupa o lugar do nó.</li>
+                    <li><strong>Dois filhos:</strong> substitui pelo sucessor em ordem (ou pelo antecessor) e remove o sucessor da posição original.</li>
+                  </ul>
+
+                  <div class="concept-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Conceito-chave</h4>
+                    <p><strong>Sucessor em ordem:</strong> menor chave da subárvore direita. <strong>Antecessor:</strong> maior chave da subárvore esquerda. Os dois mantêm a ordem e são escolhas válidas para substituir um nó com dois filhos.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="question" id="q5" data-question="p2q5" data-type="objetiva" data-correct="d">
+            <header class="question-head">
+              <span class="question-number" aria-hidden="true">05</span>
+              <div class="question-meta">
+                <span class="badge">Objetiva</span>
+                <span class="badge badge--muted">0,5 pt</span>
+                <span class="badge badge--muted">AVL</span>
+              </div>
+              <button class="review-btn" type="button" aria-pressed="false" title="Marcar questão como revisada">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="review-label">Revisar</span>
+              </button>
+            </header>
+            <div class="question-body">
+              <div class="question-stem">
+                <p>Uma aplicação insere, nesta ordem, os valores abaixo em uma árvore AVL inicialmente vazia:</p>
+                <p><code>50, 30, 70, 20, 40, 35</code></p>
+                <p>Considerando a árvore após a inserção do 35 e que <code>FB(n) = h(subárvore esquerda) − h(subárvore direita)</code>, avalie as afirmações abaixo.</p>
+                <p>I. O primeiro nó desbalanceado no caminho entre 35 e a raiz é o nó 50.<br>
+                II. O nó 50 apresenta fator de balanceamento +2.<br>
+                III. A inserção caracteriza um caso LR.<br>
+                IV. A correção exige uma rotação à esquerda em 30, seguida de uma rotação à direita em 50.</p>
+                <p>É correto o que se afirma em:</p>
+              </div>
+
+              <ol class="options">
+                <li class="option" data-letter="a"><span class="option-letter">a</span><span class="option-text">I e II, apenas.</span></li>
+                <li class="option" data-letter="b"><span class="option-letter">b</span><span class="option-text">III e IV, apenas.</span></li>
+                <li class="option" data-letter="c"><span class="option-letter">c</span><span class="option-text">I, II e III, apenas.</span></li>
+                <li class="option" data-letter="d"><span class="option-letter">d</span><span class="option-text">I, II, III e IV.</span></li>
+              </ol>
+
+              <details class="answer">
+                <summary>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  Ver gabarito e explicação
+                  <span class="summary-hint"></span>
+                </summary>
+                <div class="answer-content">
+                  <div class="answer-key"><span class="label">Gabarito</span> <strong>d) I, II, III e IV.</strong></div>
+
+                  <h4>Estado da árvore após inserir 35</h4>
+                  <pre class="diagram">        50          FB = +2
+       /  \
+     30    70      FB(30) = -1
+    /  \
+   20  40          FB(40) = +1
+       /
+      35</pre>
+                  <p>O 35 foi inserido à esquerda de 40. Calculando de baixo para cima: 40 tem <code>FB = +1</code> (esquerda 35, direita vazia), 30 tem <code>FB = -1</code> (esquerda 20, direita 40) e 50 tem <code>FB = +2</code> (esquerda 30 com altura 2, direita 70 com altura 0).</p>
+
+                  <h4>Analisando cada afirmação</h4>
+                  <ul>
+                    <li><strong>I — verdadeira:</strong> subindo de 35, o primeiro nó com <code>|FB| &gt; 1</code> é o 50. O 30 está desbalanceado? Não: <code>FB = -1</code>.</li>
+                    <li><strong>II — verdadeira:</strong> <code>FB(50) = 2 − 0 = +2</code>.</li>
+                    <li><strong>III — verdadeira:</strong> o filho à esquerda (30) está com <code>FB = -1</code>, ou seja, é “direita-pesado”. O desbalanceamento é Esquerda-Direita (LR).</li>
+                    <li><strong>IV — verdadeira:</strong> o caso LR é corrigido com rotação à esquerda em 30 e, depois, rotação à direita em 50.</li>
+                  </ul>
+
+                  <h4>Passo a passo da correção</h4>
+                  <pre class="diagram">1) Rotação à esquerda em 30:
+
+        50
+       /  \
+     40    70
+    /
+   30
+   / \
+  20 35
+
+2) Rotação à direita em 50:
+
+        40
+       /  \
+     30    50
+    / \      \
+   20 35      70</pre>
+                  <p>Após as duas rotações, a raiz da subárvore passa a ser 40, e todos os fatores de balanceamento ficam entre −1 e +1.</p>
+
+                  <div class="concept-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Conceito-chave</h4>
+                    <p><strong>Caso LR:</strong> o nó desbalanceado está com <code>FB = +2</code> e seu filho esquerdo com <code>FB = -1</code>. A correção é uma rotação dupla: esquerda no filho, direita no nó desbalanceado. Em <strong>LL</strong>, ambos são positivos e basta uma rotação à direita.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="question" id="q6" data-question="p2q6" data-type="objetiva" data-correct="a">
+            <header class="question-head">
+              <span class="question-number" aria-hidden="true">06</span>
+              <div class="question-meta">
+                <span class="badge">Objetiva</span>
+                <span class="badge badge--muted">0,5 pt</span>
+                <span class="badge badge--muted">Busca binária</span>
+              </div>
+              <button class="review-btn" type="button" aria-pressed="false" title="Marcar questão como revisada">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="review-label">Revisar</span>
+              </button>
+            </header>
+            <div class="question-body">
+              <div class="question-stem">
+                <p>Considere o vetor ordenado:</p>
+                <p><code>[4, 9, 15, 21, 28, 34, 42, 57, 63, 71, 86]</code></p>
+                <p>Deseja-se procurar o valor 34 utilizando busca binária. Em cada iteração, considere <code>meio = piso((início + fim) / 2)</code>. A sequência de valores examinados pelo algoritmo é:</p>
+              </div>
+
+              <ol class="options">
+                <li class="option" data-letter="a"><span class="option-letter">a</span><span class="option-text">34.</span></li>
+                <li class="option" data-letter="b"><span class="option-letter">b</span><span class="option-text">28, 42 e 34.</span></li>
+                <li class="option" data-letter="c"><span class="option-letter">c</span><span class="option-text">34, 28 e 42.</span></li>
+                <li class="option" data-letter="d"><span class="option-letter">d</span><span class="option-text">28, 57, 42 e 34.</span></li>
+              </ol>
+
+              <details class="answer">
+                <summary>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  Ver gabarito e explicação
+                  <span class="summary-hint"></span>
+                </summary>
+                <div class="answer-content">
+                  <div class="answer-key"><span class="label">Gabarito</span> <strong>a) 34.</strong></div>
+
+                  <h4>Por que a alternativa está correta</h4>
+                  <p>O vetor tem 11 elementos, índices de 0 a 10. Na primeira iteração: <code>início = 0</code>, <code>fim = 10</code>, <code>meio = piso((0 + 10) / 2) = 5</code>. O valor em <code>V[5]</code> é <strong>34</strong>. O algoritmo encontra o alvo imediatamente e encerra.</p>
+
+                  <pre class="diagram">Índice:  0   1   2   3   4   5   6   7   8   9   10
+Valor:   4   9  15  21  28  34  42  57  63  71  86
+                            ↑
+                     meio = 5 → 34</pre>
+
+                  <h4>Por que as outras alternativas falham</h4>
+                  <ul>
+                    <li><strong>b) 28, 42 e 34</strong> seria o caminho se o algoritmo comparasse com o meio <em>antes</em> de calcular o meio atual de forma errada; 28 está em índice 4, não no meio inicial.</li>
+                    <li><strong>c) 34, 28 e 42</strong> não faz sentido: ao encontrar 34 na primeira comparação, a busca termina.</li>
+                    <li><strong>d) 28, 57, 42 e 34</strong> descreve uma sequência de outra busca, não a do 34 com <code>meio</code> correto.</li>
+                  </ul>
+
+                  <div class="concept-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Conceito-chave</h4>
+                    <p>A busca binária exige vetor <strong>ordenado</strong>. A cada comparação, descarta metade do intervalo: <code>O(log n)</code>. O cálculo do meio é <code>(início + fim) / 2</code> com divisão inteira (piso).</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="question" id="q7" data-question="p2q7" data-type="objetiva" data-correct="a">
+            <header class="question-head">
+              <span class="question-number" aria-hidden="true">07</span>
+              <div class="question-meta">
+                <span class="badge">Objetiva</span>
+                <span class="badge badge--muted">0,5 pt</span>
+                <span class="badge badge--muted">AVL · remoção</span>
+              </div>
+              <button class="review-btn" type="button" aria-pressed="false" title="Marcar questão como revisada">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="review-label">Revisar</span>
+              </button>
+            </header>
+            <div class="question-body">
+              <div class="question-stem">
+                <p>Considere a árvore AVL:</p>
+                <pre class="diagram">        50
+       /  \
+     30    70
+    /  \  /  \
+   20  40 60  80
+  /
+ 10</pre>
+                <p>Após a remoção do nó 40, analise as asserções:</p>
+                <p>I. O nó 30 torna-se desbalanceado, e o equilíbrio da árvore pode ser restaurado por uma rotação simples à direita no nó 30.</p>
+                <p><strong>PORQUE</strong></p>
+                <p>II. Após a remoção, o nó 30 apresenta fator de balanceamento +2, e o nó 20 apresenta fator de balanceamento +1, caracterizando um caso LL.</p>
+                <p>Assinale a alternativa correta:</p>
+              </div>
+
+              <ol class="options">
+                <li class="option" data-letter="a"><span class="option-letter">a</span><span class="option-text">As asserções I e II são verdadeiras, e a II justifica corretamente a I.</span></li>
+                <li class="option" data-letter="b"><span class="option-letter">b</span><span class="option-text">As asserções I e II são verdadeiras, mas a II não justifica corretamente a I.</span></li>
+                <li class="option" data-letter="c"><span class="option-letter">c</span><span class="option-text">A asserção I é verdadeira, e a II é falsa.</span></li>
+                <li class="option" data-letter="d"><span class="option-letter">d</span><span class="option-text">A asserção I é falsa, e a II é verdadeira.</span></li>
+              </ol>
+
+              <details class="answer">
+                <summary>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  Ver gabarito e explicação
+                  <span class="summary-hint"></span>
+                </summary>
+                <div class="answer-content">
+                  <div class="answer-key"><span class="label">Gabarito</span> <strong>a) I e II são verdadeiras, e a II justifica a I.</strong></div>
+
+                  <h4>Por que as duas asserções são verdadeiras</h4>
+                  <p>Ao remover 40 (folha), o nó 30 perde sua subárvore direita. A subárvore esquerda (20) tem altura 1, enquanto a direita é vazia (altura −1 na convenção usual). Logo, <code>FB(30) = 1 − (−1) = +2</code>. O filho 20 tem <code>FB(20) = 0 − (−1) = +1</code>. Dois sinais positivos no caminho esquerdo caracterizam o caso <strong>LL (Esquerda-Esquerda)</strong>.</p>
+
+                  <pre class="diagram">Antes:                 Depois da remoção:
+      50                      50
+     /  \                    /  \
+   30    70                30    70
+  /  \  /  \              /  \  /  \
+ 20  40 60  80           20   ∅ 60  80
+ /                       /
+10                      10
+
+FB(30) = 1 − (−1) = +2
+FB(20) = 0 − (−1) = +1  → caso LL</pre>
+
+                  <p>A correção do caso LL é uma <strong>rotação simples à direita em 30</strong>. O nó 20 sobe, 10 continua à esquerda e 30 passa a ser seu filho direito.</p>
+
+                  <pre class="diagram">       50
+      /  \
+    20    70
+   / \   /  \
+  10 30 60  80</pre>
+
+                  <p>A asserção II explica exatamente por que a rotação à direita é a operação adequada; por isso, justifica a I.</p>
+
+                  <div class="concept-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Conceito-chave</h4>
+                    <p><strong>Caso LL:</strong> <code>FB = +2</code> no nó desbalanceado e <code>FB = +1</code> no filho esquerdo. Rotação simples à direita. <strong>Caso RR:</strong> <code>FB = −2</code> e filho direito <code>FB = −1</code>; rotação simples à esquerda.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="question" id="q8" data-question="p2q8" data-type="objetiva" data-correct="c">
+            <header class="question-head">
+              <span class="question-number" aria-hidden="true">08</span>
+              <div class="question-meta">
+                <span class="badge">Objetiva</span>
+                <span class="badge badge--muted">0,5 pt</span>
+                <span class="badge badge--muted">Ordenação</span>
+              </div>
+              <button class="review-btn" type="button" aria-pressed="false" title="Marcar questão como revisada">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="review-label">Revisar</span>
+              </button>
+            </header>
+            <div class="question-body">
+              <div class="question-stem">
+                <p>Analise as afirmações sobre algoritmos de ordenação.</p>
+                <p>I. O Bubble Sort compara elementos adjacentes e pode realizar trocas quando estão fora de ordem.<br>
+                II. O Selection Sort tradicional seleciona o menor elemento da parte não ordenada e o posiciona na parte ordenada.<br>
+                III. O Insertion Sort constrói gradualmente uma região ordenada do vetor.<br>
+                IV. O Merge Sort possui complexidade de pior caso <code>O(n²)</code>.</p>
+                <p>É correto apenas o que se afirma em:</p>
+              </div>
+
+              <ol class="options">
+                <li class="option" data-letter="a"><span class="option-letter">a</span><span class="option-text">I e II.</span></li>
+                <li class="option" data-letter="b"><span class="option-letter">b</span><span class="option-text">II, III e IV.</span></li>
+                <li class="option" data-letter="c"><span class="option-letter">c</span><span class="option-text">I, II e III.</span></li>
+                <li class="option" data-letter="d"><span class="option-letter">d</span><span class="option-text">I, III e IV.</span></li>
+              </ol>
+
+              <details class="answer">
+                <summary>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  Ver gabarito e explicação
+                  <span class="summary-hint"></span>
+                </summary>
+                <div class="answer-content">
+                  <div class="answer-key"><span class="label">Gabarito</span> <strong>c) I, II e III.</strong></div>
+
+                  <h4>Analisando cada afirmação</h4>
+                  <ul>
+                    <li><strong>I — verdadeira:</strong> o Bubble Sort percorre o vetor comparando pares adjacentes; se estiverem fora de ordem, troca. A cada passagem, o maior elemento “borbulha” para o final.</li>
+                    <li><strong>II — verdadeira:</strong> o Selection Sort encontra o menor elemento da parte não ordenada e o coloca na primeira posição livre da parte ordenada.</li>
+                    <li><strong>III — verdadeira:</strong> o Insertion Sort mantém uma região ordenada no início e insere cada novo elemento na posição correta, deslocando os maiores.</li>
+                    <li><strong>IV — falsa:</strong> o Merge Sort tem pior caso <code>O(n log n)</code>, não <code>O(n²)</code>. Ele divide o vetor ao meio, ordena as partes e intercala.</li>
+                  </ul>
+
+                  <div class="table-wrap">
+                    <table class="data">
+                      <thead><tr><th>Algoritmo</th><th>Melhor</th><th>Pior</th><th>Ideia central</th></tr></thead>
+                      <tbody>
+                        <tr><td>Bubble Sort</td><td><span class="big-o">O(n)</span></td><td><span class="big-o">O(n²)</span></td><td>trocas de vizinhos</td></tr>
+                        <tr><td>Selection Sort</td><td><span class="big-o">O(n²)</span></td><td><span class="big-o">O(n²)</span></td><td>seleciona o mínimo</td></tr>
+                        <tr><td>Insertion Sort</td><td><span class="big-o">O(n)</span></td><td><span class="big-o">O(n²)</span></td><td>insere na região ordenada</td></tr>
+                        <tr><td>Merge Sort</td><td><span class="big-o">O(n log n)</span></td><td><span class="big-o">O(n log n)</span></td><td>divide e intercala</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div class="concept-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Conceito-chave</h4>
+                    <p>Bubble, Selection e Insertion são <code>O(n²)</code> no pior caso e trabalham “no lugar”. Merge Sort é <code>O(n log n)</code> e usa memória auxiliar <code>O(n)</code>, mas é estável e previsível.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+        </section>
+
+        <section class="question-section" data-question-section>
+          <div class="section-heading section-heading--compact">
+            <div>
+              <h2>Questões discursivas</h2>
+              <p>9 a 11 · resolução oficial comentada</p>
+            </div>
+            <span class="badge badge--muted">4,0 pontos</span>
+          </div>
+
+          <article class="question question--discursive" id="q9" data-question="p2q9" data-type="discursiva">
+            <header class="question-head">
+              <span class="question-number" aria-hidden="true">09</span>
+              <div class="question-meta">
+                <span class="badge badge--green">Discursiva</span>
+                <span class="badge badge--muted">1,5 pt</span>
+                <span class="badge badge--muted">AVL · rotações</span>
+              </div>
+              <button class="review-btn" type="button" aria-pressed="false" title="Marcar questão como revisada">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="review-label">Revisar</span>
+              </button>
+            </header>
+            <div class="question-body">
+              <div class="question-stem">
+                <p>Considere a seguinte árvore AVL:</p>
+                <pre class="diagram">          50
+         /  \
+       30    70
+      /  \  /  \
+     20  40 60  80
+    /      /  \ / \
+   10     55 65 75 90
+                     \
+                     100</pre>
+                <p><strong>a)</strong> Após remover o nó 40, calcule o fator de balanceamento dos nós relevantes para o rebalanceamento.<br>
+                <strong>b)</strong> Identifique o caso de desbalanceamento do primeiro nó desbalanceado e indique a rotação necessária.<br>
+                <strong>c)</strong> Realize o balanceamento da árvore. Redesenhe a árvore a cada rotação, indicando a operação realizada.</p>
+              </div>
+
+              <details class="answer">
+                <summary>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  Ver resolução comentada
+                  <span class="summary-hint"></span>
+                </summary>
+                <div class="answer-content">
+                  <div class="subquestion">
+                    <h4><span class="sub-label">A</span> Fatores de balanceamento dos nós relevantes</h4>
+                    <div class="solution">
+                      <p>Removendo 40 (folha), calculamos de baixo para cima, do nó removido até a raiz. Usamos <code>FB = h(esquerda) − h(direita)</code>, com folha tendo altura 0 e subárvore vazia altura −1.</p>
+                      <ul>
+                        <li><strong>Nó 10:</strong> <code>0 − (−1) = +1</code></li>
+                        <li><strong>Nó 20:</strong> <code>0 − (−1) = +1</code></li>
+                        <li><strong>Nó 30:</strong> <code>1 − (−1) = +2</code> → <em>primeiro nó desbalanceado</em></li>
+                        <li><strong>Nó 50:</strong> <code>2 − 3 = −1</code> (ainda balanceado)</li>
+                      </ul>
+                      <p>O nó 40 deixa de existir; por isso, o lado direito de 30 fica vazio. O 20 tem apenas o filho esquerdo 10.</p>
+                    </div>
+                  </div>
+
+                  <div class="subquestion">
+                    <h4><span class="sub-label">B</span> Caso de desbalanceamento e rotação necessária</h4>
+                    <div class="solution">
+                      <p>O primeiro nó desbalanceado é o <strong>30</strong> (<code>FB = +2</code>). Seu filho à esquerda, o <strong>20</strong>, tem <code>FB = +1</code>. Isso caracteriza um <strong>caso LL (Esquerda-Esquerda)</strong>.</p>
+                      <p>A correção é uma <strong>rotação simples à direita (RSD) no nó 30</strong>. O nó 20 sobe, 10 permanece à sua esquerda e 30 passa a ser seu filho direito.</p>
+                    </div>
+                  </div>
+
+                  <div class="subquestion">
+                    <h4><span class="sub-label">C</span> Balanceamento passo a passo</h4>
+                    <div class="solution">
+                      <h5>1ª operação — RSD no nó 30</h5>
+                      <p>Rotacionando 30 à direita, o 20 assume seu lugar. O 10 fica à esquerda de 20 e o 30 à direita. A subárvore esquerda de 50 agora tem altura 1 (apenas o nó 20 e seus filhos folha), enquanto a direita (70) tem altura 3.</p>
+                      <pre class="diagram">            50   (FB = 1 − 3 = −2)
+           /  \
+         20    70  (FB = 1 − 2 = −1)
+        /  \  /  \
+       10  30 60  80
+             / \  / \
+            55 65 75 90
+                       \
+                       100</pre>
+                      <p>O nó 50 fica com <code>FB = −2</code> e seu filho direito (70) tem <code>FB = −1</code>. É um <strong>caso RR (Direita-Direita)</strong>.</p>
+
+                      <h5>2ª operação — rotação simples à esquerda (RSE) no nó 50</h5>
+                      <p>Como o lado direito está pesado, rotacionamos 50 à esquerda. O 70 se torna a nova raiz, o 50 passa a ser seu filho esquerdo e a antiga subárvore esquerda de 70 (o nó 60) se torna a subárvore direita de 50.</p>
+                      <pre class="diagram">               70   (FB = 0)
+             /    \
+           50      80  (FB = 1 − 2 = −1)
+          /  \    /  \
+        20    60 75   90
+       / \   / \        \
+      10 30 55 65       100</pre>
+                      <p>Resultado final: todos os fatores de balanceamento estão entre −1 e +1. A árvore é novamente AVL. A ordem em ordem continua crescente: <code>10, 20, 30, 50, 55, 60, 65, 70, 75, 80, 90, 100</code>.</p>
+
+                      <div class="note-box">
+                        <p><strong>Conferindo as alturas:</strong> após a primeira rotação, <code>h(20) = 1</code> e <code>h(70) = 3</code>; por isso <code>FB(50) = 1 − 3 = −2</code>. A segunda rotação é realmente necessária — não é um passo extra.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="concept-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Conceito-chave</h4>
+                    <p>Na remoção AVL, o desbalanceamento pode “subir” em cascata: uma rotação em um nível pode desbalancear um ancestral. Por isso, depois de cada rotação, recalcule os fatores até a raiz. A rotação em si é local, mas o efeito na altura pode propagar.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="question question--discursive" id="q10" data-question="p2q10" data-type="discursiva">
+            <header class="question-head">
+              <span class="question-number" aria-hidden="true">10</span>
+              <div class="question-meta">
+                <span class="badge badge--green">Discursiva</span>
+                <span class="badge badge--muted">1,5 pt</span>
+                <span class="badge badge--muted">Merge Sort · busca</span>
+              </div>
+              <button class="review-btn" type="button" aria-pressed="false" title="Marcar questão como revisada">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="review-label">Revisar</span>
+              </button>
+            </header>
+            <div class="question-body">
+              <div class="question-stem">
+                <p>Considere o vetor:</p>
+                <p><code>V = [31, 12, 44, 5, 27, 19, 38, 16]</code></p>
+                <p>O vetor deve ser ordenado pelo Merge Sort e, em seguida, consultado por meio de busca binária. Considere que a primeira posição do vetor possui índice 0.</p>
+                <p><strong>A)</strong> Apresente as divisões recursivas até a obtenção de subvetores unitários, cada operação de intercalação, os subvetores produzidos em cada etapa e o vetor final ordenado.<br>
+                <strong>B)</strong> No vetor ordenado, procure o valor 31. Em cada iteração, informe os índices início, fim e meio, o valor armazenado na posição meio, a comparação realizada e o intervalo descartado.</p>
+              </div>
+
+              <details class="answer">
+                <summary>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  Ver resolução comentada
+                  <span class="summary-hint"></span>
+                </summary>
+                <div class="answer-content">
+                  <div class="subquestion">
+                    <h4><span class="sub-label">A</span> Merge Sort: divisões e intercalações</h4>
+                    <div class="solution">
+                      <h5>1. Divisões recursivas</h5>
+                      <pre class="diagram">Nível 0: [31, 12, 44, 5, 27, 19, 38, 16]
+
+Nível 1: [31, 12, 44, 5]             [27, 19, 38, 16]
+
+Nível 2: [31, 12]  [44, 5]           [27, 19]  [38, 16]
+
+Nível 3: [31] [12] [44] [5]          [27] [19] [38] [16]</pre>
+
+                      <h5>2. Intercalações (merge)</h5>
+                      <p><strong>Etapa 1 — pares:</strong></p>
+                      <ul>
+                        <li><code>[31]</code> + <code>[12]</code> → <code>[12, 31]</code></li>
+                        <li><code>[44]</code> + <code>[5]</code> → <code>[5, 44]</code></li>
+                        <li><code>[27]</code> + <code>[19]</code> → <code>[19, 27]</code></li>
+                        <li><code>[38]</code> + <code>[16]</code> → <code>[16, 38]</code></li>
+                      </ul>
+
+                      <p><strong>Etapa 2 — quartetos:</strong></p>
+                      <ul>
+                        <li><code>[12, 31]</code> + <code>[5, 44]</code> → <code>[5, 12, 31, 44]</code></li>
+                        <li><code>[19, 27]</code> + <code>[16, 38]</code> → <code>[16, 19, 27, 38]</code></li>
+                      </ul>
+
+                      <p><strong>Etapa 3 — vetor final:</strong></p>
+                      <pre class="diagram">[5, 12, 31, 44] + [16, 19, 27, 38]
+        ↓
+[5, 12, 16, 19, 27, 31, 38, 44]</pre>
+                      <p>O Merge Sort tem complexidade <code>O(n log n)</code> em todos os casos e usa memória auxiliar <code>O(n)</code> para a intercalação.</p>
+                    </div>
+                  </div>
+
+                  <div class="subquestion">
+                    <h4><span class="sub-label">B</span> Busca binária pelo valor 31</h4>
+                    <div class="solution">
+                      <p>Vetor ordenado: <code>[5, 12, 16, 19, 27, 31, 38, 44]</code>, índices de 0 a 7.</p>
+
+                      <div class="table-wrap">
+                        <table class="data">
+                          <thead>
+                            <tr><th>Iteração</th><th>início</th><th>fim</th><th>meio</th><th>V[meio]</th><th>Comparação</th><th>Descarte</th></tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>1ª</td>
+                              <td>0</td>
+                              <td>7</td>
+                              <td>3</td>
+                              <td>19</td>
+                              <td><code>31 &gt; 19</code></td>
+                              <td>metade esquerda: índices 0 a 3</td>
+                            </tr>
+                            <tr>
+                              <td>2ª</td>
+                              <td>4</td>
+                              <td>7</td>
+                              <td>5</td>
+                              <td>31</td>
+                              <td><code>31 == 31</code></td>
+                              <td>nenhum; busca encerra com sucesso</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <p>Detalhando:</p>
+                      <ul>
+                        <li><strong>1ª iteração:</strong> <code>meio = piso((0 + 7)/2) = 3</code>; <code>V[3] = 19</code>. Como 31 é maior, descartamos <code>[5, 12, 16, 19]</code> e buscamos à direita.</li>
+                        <li><strong>2ª iteração:</strong> <code>início = 4</code>, <code>fim = 7</code>, <code>meio = piso((4 + 7)/2) = 5</code>; <code>V[5] = 31</code>. Valor encontrado na posição 5.</li>
+                      </ul>
+
+                      <div class="concept-box">
+                        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Conceito-chave</h4>
+                        <p><strong>Busca binária:</strong> a cada passo, compare o alvo com o elemento central. Se for maior, descarte a metade esquerda; se for menor, descarte a direita. O intervalo cai pela metade, resultando em <code>O(log n)</code>. O vetor precisa estar ordenado.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="question question--discursive" id="q11" data-question="p2q11" data-type="discursiva">
+            <header class="question-head">
+              <span class="question-number" aria-hidden="true">11</span>
+              <div class="question-meta">
+                <span class="badge badge--green">Discursiva</span>
+                <span class="badge badge--muted">1,0 pt extra</span>
+                <span class="badge badge--muted">ABB · C</span>
+              </div>
+              <button class="review-btn" type="button" aria-pressed="false" title="Marcar questão como revisada">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span class="review-label">Revisar</span>
+              </button>
+            </header>
+            <div class="question-body">
+              <div class="question-stem">
+                <p>Considere a estrutura:</p>
+                <pre class="code"><code>typedef struct No {
+    int valor;
+    struct No *esq;
+    struct No *dir;
+} No;</code></pre>
+                <p>Implemente a função:</p>
+                <pre class="code"><code>int ehABB(No *raiz);</code></pre>
+                <p>A função deve retornar 1 se a árvore for uma Árvore Binária de Busca e 0 caso contrário. Se precisar, considere que as funções <code>int menorValor(No *raiz)</code> e <code>int maiorValor(No *raiz)</code> estão implementadas. Elas retornam o menor e o maior valor de uma árvore binária de busca não vazia, respectivamente.</p>
+              </div>
+
+              <details class="answer">
+                <summary>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  Ver resolução comentada
+                  <span class="summary-hint"></span>
+                </summary>
+                <div class="answer-content">
+                  <div class="answer-key"><span class="label">Resposta</span> <strong>Use os valores mínimo e máximo das subárvores para validar cada nó e recorra.</strong></div>
+
+                  <h4>Código</h4>
+                  <pre class="code"><code>int ehABB(No *raiz) {
+    /* Uma árvore vazia é considerada uma ABB válida */
+    if (raiz == NULL) {
+        return 1;
+    }
+
+    /* O maior valor da subárvore esquerda deve ser menor que a raiz */
+    if (raiz-&gt;esq != NULL &amp;&amp; maiorValor(raiz-&gt;esq) &gt;= raiz-&gt;valor) {
+        return 0;
+    }
+
+    /* O menor valor da subárvore direita deve ser maior que a raiz */
+    if (raiz-&gt;dir != NULL &amp;&amp; menorValor(raiz-&gt;dir) &lt;= raiz-&gt;valor) {
+        return 0;
+    }
+
+    /* As duas subárvores também precisam ser ABBs */
+    return ehABB(raiz-&gt;esq) &amp;&amp; ehABB(raiz-&gt;dir);
+}</code></pre>
+
+                  <h4>Por que funciona</h4>
+                  <p>A propriedade da ABB não é apenas “filho esquerdo menor que o pai”. É preciso que <strong>toda</strong> a subárvore esquerda seja menor e <strong>toda</strong> a direita seja maior. Verificar o maior valor da esquerda e o menor da direita cobre isso em cada nó; a recursão garante o restante.</p>
+
+                  <h4>Alternativa em O(n): validação por intervalo</h4>
+                  <p>A solução acima pode ficar <code>O(n²)</code> se <code>menorValor</code> e <code>maiorValor</code> percorrerem a subárvore a cada nó. Uma versão mais eficiente carrega os limites permitidos:</p>
+                  <pre class="code"><code>#include &lt;limits.h&gt;
+
+int verificaABB(No *no, long min, long max) {
+    if (no == NULL) return 1;
+    if (no-&gt;valor &lt;= min || no-&gt;valor &gt;= max) return 0;
+
+    return verificaABB(no-&gt;esq, min, no-&gt;valor) &amp;&amp;
+           verificaABB(no-&gt;dir, no-&gt;valor, max);
+}
+
+int ehABB(No *raiz) {
+    return verificaABB(raiz, LONG_MIN, LONG_MAX);
+}</code></pre>
+                  <p>Essa versão visita cada nó uma única vez: <code>O(n)</code> de tempo e <code>O(h)</code> de pilha de recursão.</p>
+
+                  <div class="concept-box">
+                    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg> Conceito-chave</h4>
+                    <p>Outra forma clássica de validar uma ABB é fazer um percurso <strong>em ordem</strong> e verificar se a sequência é estritamente crescente. Se em algum momento o valor atual for menor ou igual ao anterior, não é ABB.</p>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+        </section>
+
+        <div class="empty-state" data-empty-state hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <strong>Nenhuma questão encontrada</strong>
+          <p>Tente outro termo ou selecione o filtro “Todas”.</p>
+        </div>
+
+        <div class="page-nav">
+          <a href="prova1.html">
+            <small>Anterior</small>
+            <strong>Prova 1 · Listas, pilhas e hash</strong>
+          </a>
+          <a class="next" href="conteudo.html">
+            <small>Próximo</small>
+            <strong>Guia de conteúdo</strong>
+          </a>
+        </div>
+      </main>
+
+      <aside class="exam-sidebar" aria-label="Resumo da Prova 2">
+        <div class="sidebar-card sidebar-card--answers">
+          <h2>Gabarito rápido</h2>
+          <table class="answer-table">
+            <thead>
+              <tr><th scope="col">Questão</th><th scope="col">Resposta</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><a href="#q1" aria-label="Ver questão 1">c</a></td></tr>
+              <tr><td>2</td><td><a href="#q2" aria-label="Ver questão 2">b</a></td></tr>
+              <tr><td>3</td><td><a href="#q3" aria-label="Ver questão 3">b</a></td></tr>
+              <tr><td>4</td><td><a href="#q4" aria-label="Ver questão 4">b</a></td></tr>
+              <tr><td>5</td><td><a href="#q5" aria-label="Ver questão 5">d</a></td></tr>
+              <tr><td>6</td><td><a href="#q6" aria-label="Ver questão 6">a</a></td></tr>
+              <tr><td>7</td><td><a href="#q7" aria-label="Ver questão 7">a</a></td></tr>
+              <tr><td>8</td><td><a href="#q8" aria-label="Ver questão 8">c</a></td></tr>
+              <tr><td>9</td><td><a href="#q9" aria-label="Ver questão 9">ver</a></td></tr>
+              <tr><td>10</td><td><a href="#q10" aria-label="Ver questão 10">ver</a></td></tr>
+              <tr><td>11</td><td><a href="#q11" aria-label="Ver questão 11">ver</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sidebar-card">
+          <h2>Nesta prova</h2>
+          <nav class="quick-nav" aria-label="Atalhos da prova">
+            <a href="#q1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Questões objetivas</a>
+            <a href="#q9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Questões discursivas</a>
+            <a href="conteudo.html#arvores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Guia: árvores</a>
+            <a href="conteudo.html#abb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Guia: ABB</a>
+            <a href="conteudo.html#avl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Guia: AVL</a>
+            <a href="conteudo.html#ordenacao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Guia: ordenação</a>
+            <a href="conteudo.html#busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Guia: busca binária</a>
+          </nav>
+        </div>
+
+        <div class="sidebar-cta">
+          <h2>Não decore a rotação.</h2>
+          <p>Entenda o sinal do fator de balanceamento e o caso (LL, RR, LR, RL). O guia mostra os quatro com diagramas.</p>
+          <a class="btn btn--soft btn--sm" href="conteudo.html#avl">Revisar AVL</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">{ }</span>
+            <span class="brand-text">EDA<span class="brand-dot">.</span>Resoluções<small>Estrutura de Dados</small></span>
+          </a>
+          <p>Gabaritos comentados, conceitos e revisão para as provas de Estrutura de Dados. Material de estudo independente.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Provas</h2>
+          <a href="prova1.html">1º Bimestre</a>
+          <a href="prova2.html">2º Bimestre</a>
+          <a href="conteudo.html">Guia de conteúdo</a>
+        </div>
+        <div class="footer-col">
+          <h2>Temas</h2>
+          <a href="conteudo.html#arvores">Árvores</a>
+          <a href="conteudo.html#abb">ABB</a>
+          <a href="conteudo.html#avl">AVL</a>
+          <a href="conteudo.html#busca">Busca binária</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> EDA · Resoluções. Feito para estudar melhor.</p>
+        <p>Conteúdo baseado nas provas e no gabarito fornecidos.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

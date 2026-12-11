@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guia de conteúdo · Estrutura de Dados — EDA</title>
+  <meta name="description" content="Guia de revisão de Estrutura de Dados: complexidade, ponteiros, listas, pilhas, filas, hash, árvores, ABB, AVL, ordenação e busca binária.">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("eda:theme");
+        var theme = stored ? JSON.parse(stored) : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+      } catch (error) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="EDA Gabaritos comentados — início">
+        <span class="brand-mark" aria-hidden="true">{ }</span>
+        <span class="brand-text">EDA<span class="brand-dot">.</span>Resoluções<small>Estrutura de Dados</small></span>
+      </a>
+
+      <nav class="site-nav" id="menu-principal" data-nav aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="prova1.html">1º Bimestre</a>
+        <a href="prova2.html">2º Bimestre</a>
+        <a href="conteudo.html">Conteúdo</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema" title="Alternar tema">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Trilha de navegação">
+          <a href="index.html">Início</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span aria-current="page">Guia de conteúdo</span>
+        </nav>
+        <span class="eyebrow">Guia de revisão · 11 temas</span>
+        <h1>Do gabarito ao conceito.</h1>
+        <p>Uma revisão direta da teoria que aparece nas duas provas: complexidade, memória em C, estruturas lineares, tabelas hash, árvores, AVL, ordenação e busca binária. Use os atalhos para pular direto ao ponto que precisa reforçar.</p>
+        <div class="meta-row">
+          <span class="meta-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            11 temas
+          </span>
+          <span class="meta-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg>
+            Tabelas de complexidade
+          </span>
+          <span class="meta-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+            Exemplos em C
+          </span>
+          <span class="meta-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>
+            Diagramas
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container content-layout">
+      <button class="btn btn--ghost btn--sm toc-toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc-conteudo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Ver índice do guia
+      </button>
+
+      <aside class="content-toc" id="toc-conteudo" data-toc aria-label="Índice do guia">
+        <h2>Neste guia</h2>
+        <ol>
+          <li><a href="#complexidade">Complexidade e Big-O</a></li>
+          <li><a href="#memoria">Ponteiros e memória em C</a></li>
+          <li><a href="#listas">Listas encadeadas</a></li>
+          <li><a href="#pilhas">Pilhas e recursão</a></li>
+          <li><a href="#filas">Filas e buffer circular</a></li>
+          <li><a href="#hash">Tabelas hash</a></li>
+          <li><a href="#arvores">Árvores e percursos</a></li>
+          <li><a href="#abb">Árvore binária de busca</a></li>
+          <li><a href="#avl">Árvores AVL</a></li>
+          <li><a href="#ordenacao">Algoritmos de ordenação</a></li>
+          <li><a href="#busca">Busca binária</a></li>
+        </ol>
+      </aside>
+
+      <main class="content-main">
+        <section class="content-section" id="complexidade" data-content-section>
+          <h2>1. Complexidade e Big-O</h2>
+          <p><strong>Big-O</strong> descreve como o custo de um algoritmo cresce quando a entrada cresce. Não mede segundos: mede a taxa de crescimento, ignorando constantes e termos menores. Dizer que uma operação é <code>O(1)</code> significa que o custo não depende de <code>n</code>; dizer <code>O(n)</code> significa que cresce proporcionalmente.</p>
+
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Notação</th><th>Nome</th><th>Exemplo típico</th><th>n = 1.000</th></tr></thead>
+              <tbody>
+                <tr><td><span class="big-o">O(1)</span></td><td>constante</td><td>acessar <code>v[i]</code>, push/pop em pilha</td><td>1</td></tr>
+                <tr><td><span class="big-o">O(log n)</span></td><td>logarítmica</td><td>busca binária, altura de árvore balanceada</td><td>~10</td></tr>
+                <tr><td><span class="big-o">O(n)</span></td><td>linear</td><td>percorrer lista/vetor, busca sequencial</td><td>1.000</td></tr>
+                <tr><td><span class="big-o">O(n log n)</span></td><td>linearítmica</td><td>Merge Sort, Quick Sort médio</td><td>~10.000</td></tr>
+                <tr><td><span class="big-o">O(n²)</span></td><td>quadrática</td><td>Bubble, Selection, Insertion</td><td>1.000.000</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Como analisar um trecho de código</h3>
+          <ul>
+            <li><strong>Sequência:</strong> some os custos. <code>O(n) + O(n) = O(n)</code>.</li>
+            <li><strong>Laço simples:</strong> se roda <code>n</code> vezes, é <code>O(n)</code>.</li>
+            <li><strong>Laços aninhados:</strong> se ambos dependem de <code>n</code>, é <code>O(n²)</code>.</li>
+            <li><strong>Divisão pela metade:</strong> se o problema cai pela metade a cada passo, é <code>O(log n)</code>.</li>
+            <li><strong>Constantes:</strong> <code>O(2n)</code> é <code>O(n)</code>; <code>O(n + 5)</code> é <code>O(n)</code>.</li>
+          </ul>
+
+          <pre class="code"><code>/* O(n): um laço percorre o vetor uma vez */
+int soma(int v[], int n) {
+    int total = 0;
+    for (int i = 0; i &lt; n; i++)
+        total += v[i];
+    return total;
+}
+
+/* O(n²): dois laços aninhados dependentes de n */
+void quadrado(int n) {
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt; n; j++)
+            printf("%d ", i * j);
+}</code></pre>
+
+          <div class="callout callout--accent">
+            <h3>O que mais cai</h3>
+            <p>Remover um nó <em>já referenciado</em> de uma lista duplamente encadeada é <code>O(1)</code>; buscar esse nó continua sendo <code>O(n)</code>. A altura de uma AVL é <code>O(log n)</code>; a de uma ABB sem balanceamento pode ser <code>O(n)</code>.</p>
+          </div>
+
+          <div class="prova-links">
+            <span class="label">Na prova</span>
+            <a class="prova-link" href="prova1.html#q1">P1 · Q1</a>
+            <a class="prova-link" href="prova1.html#q3">P1 · Q3</a>
+            <a class="prova-link" href="prova2.html#q8">P2 · Q8</a>
+          </div>
+        </section>
+
+        <section class="content-section" id="memoria" data-content-section>
+          <h2>2. Ponteiros e memória em C</h2>
+          <p>Em C, ponteiros guardam endereços. A memória usada pelo programa é dividida principalmente em <strong>stack</strong> (pilha de execução) e <strong>heap</strong> (memória dinâmica). Entender essa diferença explica os erros de <em>dangling pointer</em>, vazamento e passagem por valor.</p>
+
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Característica</th><th>Stack</th><th>Heap</th></tr></thead>
+              <tbody>
+                <tr><td>Alocação</td><td>automática, ao entrar na função</td><td>manual, com <code>malloc</code></td></tr>
+                <tr><td>Liberação</td><td>automática, ao retornar</td><td>manual, com <code>free</code></td></tr>
+                <tr><td>Tamanho</td><td>limitado; cresce a cada chamada</td><td>limitado pela RAM disponível</td></tr>
+                <tr><td>Uso típico</td><td>variáveis locais, parâmetros</td><td>nós de listas, árvores, vetores grandes</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Passagem por valor</h3>
+          <p>Em C, <strong>tudo é passado por valor</strong>. Ao passar um ponteiro, a função recebe uma cópia do endereço. Mudar a cópia não muda o ponteiro do chamador; mudar o conteúdo apontado, sim.</p>
+
+          <pre class="code"><code>void tentarMudar(No* cabeca) {
+    cabeca = cabeca-&gt;prox;   /* muda só a cópia local */
+}
+
+void mudarDeVerdade(No** cabeca) {
+    *cabeca = (*cabeca)-&gt;prox; /* mexe no ponteiro original */
+}</code></pre>
+
+          <pre class="diagram">main:  minhaLista ──► [10 | • ]──► [20 | • ]──► NULL
+
+função: cabeca (cópia) ──► [10 | • ]
+
+free(cabeca) libera o nó 10.
+main continua apontando para o endereço liberado → dangling pointer.</pre>
+
+          <h3>malloc, free e vazamento</h3>
+          <pre class="code"><code>No* novo = (No*) malloc(sizeof(No));
+if (novo == NULL) {
+    return; /* falha de alocação */
+}
+novo-&gt;valor = 10;
+novo-&gt;prox = NULL;
+
+/* depois de usar */
+free(novo);
+novo = NULL; /* evita uso acidental, mas não corrige cópias do ponteiro */</code></pre>
+
+          <ul>
+            <li><strong>Memory leak:</strong> alocar e perder a referência sem <code>free</code>.</li>
+            <li><strong>Dangling pointer:</strong> usar um ponteiro após o bloco ter sido liberado.</li>
+            <li><strong>Double free:</strong> liberar o mesmo bloco duas vezes — comportamento indefinido.</li>
+            <li><strong>NULL dereference:</strong> acessar <code>p-&gt;campo</code> quando <code>p == NULL</code>.</li>
+          </ul>
+
+          <div class="callout callout--amber">
+            <h3>Dica de prova</h3>
+            <p>Sempre que a questão mostrar uma função que altera a cabeça de uma lista, pergunte: “o chamador recebe o novo ponteiro?”. Se a função retorna <code>void</code> e recebe apenas <code>No*</code>, a resposta é não.</p>
+          </div>
+
+          <div class="prova-links">
+            <span class="label">Na prova</span>
+            <a class="prova-link" href="prova1.html#q8">P1 · Q8</a>
+            <a class="prova-link" href="prova1.html#q9">P1 · Q9</a>
+            <a class="prova-link" href="prova1.html#q10">P1 · Q10</a>
+          </div>
+        </section>
+
+        <section class="content-section" id="listas" data-content-section>
+          <h2>3. Listas encadeadas</h2>
+          <p>Uma lista encadeada é formada por nós espalhados na memória. Cada nó guarda um valor e pelo menos um ponteiro para o próximo nó. Diferente do vetor, não há acesso direto por índice: para chegar ao meio, é preciso caminhar.</p>
+
+          <pre class="code"><code>typedef struct No {
+    int valor;
+    struct No* prox;
+} No;
+
+typedef struct NoDuplo {
+    int valor;
+    struct NoDuplo* ant;
+    struct NoDuplo* prox;
+} NoDuplo;</code></pre>
+
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Operação</th><th>Simples</th><th>Dupla</th><th>Circular</th></tr></thead>
+              <tbody>
+                <tr><td>Buscar valor</td><td><span class="big-o">O(n)</span></td><td><span class="big-o">O(n)</span></td><td><span class="big-o">O(n)</span></td></tr>
+                <tr><td>Inserir no início</td><td><span class="big-o">O(1)</span></td><td><span class="big-o">O(1)</span></td><td><span class="big-o">O(1)</span></td></tr>
+                <tr><td>Remover o primeiro</td><td><span class="big-o">O(1)</span></td><td><span class="big-o">O(1)</span></td><td><span class="big-o">O(1)</span></td></tr>
+                <tr><td>Remover nó conhecido</td><td><span class="big-o">O(n)</span>*</td><td><span class="big-o">O(1)</span></td><td><span class="big-o">O(1)</span></td></tr>
+                <tr><td>Acessar por índice</td><td><span class="big-o">O(n)</span></td><td><span class="big-o">O(n)</span></td><td><span class="big-o">O(n)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted">* Na lista simples, remover um nó conhecido exige encontrar o predecessor para ajustar o <code>prox</code>; por isso <code>O(n)</code> no pior caso.</p>
+
+          <h3>Remoção em lista duplamente encadeada</h3>
+          <pre class="code"><code>void remover(NoDuplo* no) {
+    if (no == NULL) return;
+
+    if (no-&gt;ant != NULL)
+        no-&gt;ant-&gt;prox = no-&gt;prox;
+
+    if (no-&gt;prox != NULL)
+        no-&gt;prox-&gt;ant = no-&gt;ant;
+
+    free(no);
+}</code></pre>
+
+          <pre class="diagram">Antes:  ... ⇄ [ A ] ⇄ [ B ] ⇄ [ C ] ⇄ ...
+
+Remover B, tendo o ponteiro para B:
+A-&gt;prox = C
+C-&gt;ant = A
+free(B)
+
+Depois: ... ⇄ [ A ] ⇄ [ C ] ⇄ ...</pre>
+
+          <h3>Quando usar cada uma</h3>
+          <ul>
+            <li><strong>Simples:</strong> percurso apenas para frente, menor consumo de memória por nó.</li>
+            <li><strong>Dupla:</strong> navegação para os dois lados e remoção do nó atual em <code>O(1)</code> — playlists, histórico, editores.</li>
+            <li><strong>Circular:</strong> o último aponta para o primeiro — escalonamento round-robin, buffers, listas que precisam girar.</li>
+          </ul>
+
+          <div class="callout callout--accent">
+            <h3>O detalhe que derruba muita gente</h3>
+            <p>“Remover em <code>O(1)</code>” só vale se você <strong>já tem o ponteiro para o nó</strong>. Se a operação recebe um valor, ainda é preciso buscar o nó: <code>O(n)</code>.</p>
+          </div>
+
+          <div class="prova-links">
+            <span class="label">Na prova</span>
+            <a class="prova-link" href="prova1.html#q1">P1 · Q1</a>
+            <a class="prova-link" href="prova1.html#q7">P1 · Q7</a>
+            <a class="prova-link" href="prova1.html#q8">P1 · Q8</a>
+          </div>
+        </section>
+
+        <section class="content-section" id="pilhas" data-content-section>
+          <h2>4. Pilhas e recursão</h2>
+          <p>Uma pilha é uma estrutura <strong>LIFO</strong> (<em>Last In, First Out</em>): o último elemento inserido é o primeiro removido. As operações básicas são <code>push</code> (empilhar) e <code>pop</code> (desempilhar), ambas <code>O(1)</code>.</p>
+
+          <pre class="code"><code>#define MAX 100
+
+typedef struct {
+    int dados[MAX];
+    int topo;   /* índice do último elemento; -1 se vazia */
+} Pilha;
+
+void inicializar(Pilha* p) {
+    p-&gt;topo = -1;
+}
+
+int push(Pilha* p, int valor) {
+    if (p-&gt;topo == MAX - 1) return 0; /* cheia */
+    p-&gt;dados[++p-&gt;topo] = valor;
+    return 1;
+}
+
+int pop(Pilha* p, int* valor) {
+    if (p-&gt;topo == -1) return 0; /* vazia */
+    *valor = p-&gt;dados[p-&gt;topo--];
+    return 1;
+}</code></pre>
+
+          <h3>Aplicações clássicas</h3>
+          <ul>
+            <li><strong>Undo/Redo:</strong> duas pilhas; a ação desfeita vai para a pilha de refazer. Uma nova edição limpa a pilha de refazer.</li>
+            <li><strong>Validação de HTML/parênteses:</strong> empilha abertura, desempilha no fechamento e compara.</li>
+            <li><strong>Pilha de chamadas:</strong> toda função recursiva usa a call stack do sistema.</li>
+            <li><strong>Avaliação de expressões e DFS:</strong> conversão infixa → pós-fixa e percurso em profundidade.</li>
+          </ul>
+
+          <h3>Recursão: ida e volta</h3>
+          <p>O padrão da questão 7 da Prova 1 é fundamental: a chamada recursiva vem antes do <code>printf</code>, então a impressão acontece na <strong>volta</strong> da recursão. Isso produz ordem inversa.</p>
+
+          <pre class="code"><code>void processar(No* no) {
+    if (no == NULL) return;
+    processar(no-&gt;prox);   /* desce até o fim */
+    printf("%d ", no-&gt;valor); /* imprime na volta */
+}</code></pre>
+
+          <pre class="diagram">Lista: 10 → 20 → 30 → NULL
+
+processar(10)
+  processar(20)
+    processar(30)
+      processar(NULL) → retorna
+      imprime 30
+    imprime 20
+  imprime 10
+
+Saída: 30 20 10</pre>
+
+          <p>A recursão é elegante, mas consome memória: <code>O(n)</code> de pilha no pior caso. Em listas muito longas, pode estourar a pilha (<em>stack overflow</em>).</p>
+
+          <div class="callout callout--amber">
+            <h3>Pegadinha</h3>
+            <p>“A função é recursiva, então ela usa a pilha” não basta. O que define a ordem da saída é a posição do processamento em relação à chamada recursiva.</p>
+          </div>
+
+          <div class="prova-links">
+            <span class="label">Na prova</span>
+            <a class="prova-link" href="prova1.html#q2">P1 · Q2</a>
+            <a class="prova-link" href="prova1.html#q4">P1 · Q4</a>
+            <a class="prova-link" href="prova1.html#q7">P1 · Q7</a>
+          </div>
+        </section>
+
+        <section class="content-section" id="filas" data-content-section>
+          <h2>5. Filas e buffer circular</h2>
+          <p>Uma fila é uma estrutura <strong>FIFO</strong> (<em>First In, First Out</em>): o primeiro a entrar é o primeiro a sair. As operações <code>enqueue</code> (inserir no fim) e <code>dequeue</code> (remover do início) são <code>O(1)</code> quando bem implementadas.</p>
+
+          <h3>Fila estática circular</h3>
+          <pre class="code"><code>#define MAX 8
+int fila[MAX];
+int inicio = 0, fim = 0, qtd = 0;
+
+int enfileirar(int valor) {
+    if (qtd == MAX) return 0;       /* cheia: rejeita */
+    fila[fim] = valor;
+    fim = (fim + 1) % MAX;          /* dá a volta */
+    qtd++;
+    return 1;
+}
+
+int desenfileirar(int* valor) {
+    if (qtd == 0) return 0;         /* vazia */
+    *valor = fila[inicio];
+    inicio = (inicio + 1) % MAX;
+    qtd--;
+    return 1;
+}</code></pre>
+
+          <pre class="diagram">N = 8, inicio = 6, fim = 2, qtd = 4
+
+índice:   0    1    2    3    4    5    6    7
+        [   ][   ][   ][ A  ][ B  ][ C  ][ D  ][   ]
+                     ↑ fim                 ↑ inicio
+
+Ordem de saída: D, C, B, A (FIFO)
+Próxima inserção: posição 2, sem deslocar ninguém.</pre>
+
+          <h3>Por que “circular”?</h3>
+          <ul>
+            <li>Reaproveita posições vazias no início do vetor.</li>
+            <li>Evita deslocar todos os elementos (<code>O(n)</code>) a cada remoção.</li>
+            <li>Evita o “falso cheio”: <code>fim == N</code> com espaço livre em <code>0..inicio-1</code>.</li>
+            <li>Mantém inserção e remoção em <code>O(1)</code>.</li>
+          </ul>
+
+          <p><strong>Controle de cheio:</strong> com contador <code>qtd</code>, basta <code>qtd == MAX</code>. Sem contador, uma convenção comum é sacrificar um slot: a fila está cheia quando <code>(fim + 1) % MAX == inicio</code>.</p>
+
+          <h3>Fila estática × fila dinâmica</h3>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Aspecto</th><th>Estática circular</th><th>Dinâmica</th></tr></thead>
+              <tbody>
+                <tr><td>Memória</td><td>fixa, definida em <code>MAX</code></td><td>cresce com <code>malloc</code></td></tr>
+                <tr><td>Inserção</td><td><code>O(1)</code>; rejeita se cheia</td><td><code>O(1)</code>; pode falhar por falta de memória</td></tr>
+                <tr><td>Pico de carga</td><td>protege o servidor com backpressure</td><td>pode esgotar a RAM (OOM)</td></tr>
+                <tr><td>Uso típico</td><td>buffers, API gateway, tempo real</td><td>fila sem limite conhecido</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout--accent">
+            <h3>Producer-Consumer</h3>
+            <p>Produtores enfileiram tarefas; consumidores retiram em FIFO. Em sistemas expostos a picos, limitar a fila e rejeitar o excesso (HTTP 429) é mais seguro do que aceitar tudo e derrubar o processo por falta de memória.</p>
+          </div>
+
+          <div class="prova-links">
+            <span class="label">Na prova</span>
+            <a class="prova-link" href="prova1.html#q3">P1 · Q3</a>
+            <a class="prova-link" href="prova1.html#q5">P1 · Q5</a>
+            <a class="prova-link" href="prova1.html#q10">P1 · Q10</a>
+          </div>
+        </section>
+
+        <section class="content-section" id="hash" data-content-section>
+          <h2>6. Tabelas hash</h2>
+          <p>Uma tabela hash transforma uma chave em um índice por meio de uma função de espalhamento. O objetivo é busca, inserção e remoção em <code>O(1)</code> médio. O pior caso é <code>O(n)</code>, quando muitas chaves colidem.</p>
+
+          <pre class="code"><code>#define CAP 11
+
+typedef struct No {
+    int chave;
+    struct No* prox;
+} No;
+
+typedef struct {
+    No* baldes[CAP];
+    int capacidade;
+} TabelaHash;
+
+int hash(int chave, int capacidade) {
+    return chave % capacidade;
+}</code></pre>
+
+          <h3>Encadeamento separado</h3>
+          <p>Cada balde é uma lista de colisões. A inserção no início é <code>O(1)</code> e a cabeça pode ser <code>NULL</code>. A busca percorre a cadeia.</p>
+
+          <pre class="code"><code>void inserir(TabelaHash* t, int chave) {
+    int indice = hash(chave, t-&gt;capacidade);
+    No* novo = (No*) malloc(sizeof(No));
+    if (novo == NULL) return;
+
+    novo-&gt;chave = chave;
+    novo-&gt;prox = t-&gt;baldes[indice]; /* pode ser NULL */
+    t-&gt;baldes[indice] = novo;
+}</code></pre>
+
+          <pre class="diagram">Capacidade 11, chaves 20, 31, 42 e 53 → todas em 53 % 11 = 9
+
+baldes[9] → 53 → 20 → 31 → 42 → NULL
+
+Busca por 31 percorre a cadeia até encontrar.
+Remoção ajusta o prox do anterior (ou a cabeça).</pre>
+
+          <h3>Endereçamento aberto</h3>
+          <p>Não há listas: todos os elementos ficam no próprio vetor. Em caso de colisão, o algoritmo sonda posições seguintes (tentativa linear, por exemplo). A grande armadilha é a <strong>remoção</strong>.</p>
+
+          <pre class="diagram">Inserir A em 2 (ocupado) → tenta 3, insere.
+Inserir B em 2 (ocupado) → tenta 3 (ocupado) → tenta 4, insere.
+
+Buscar B: começa em 2, vê A, continua para 3, vê NULL?
+Se a posição 3 tiver virado NULL após uma remoção, a busca para errado.
+Solução: marcar DELETED (tombstone), não NULL.</pre>
+
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Aspecto</th><th>Encadeamento separado</th><th>Endereçamento aberto</th></tr></thead>
+              <tbody>
+                <tr><td>Estrutura</td><td>listas por balde</td><td>tudo no vetor</td></tr>
+                <tr><td>Colisão</td><td>adiciona à lista</td><td>sonda outra posição</td></tr>
+                <tr><td>Remoção</td><td>ajusta ponteiros</td><td>precisa de tombstone</td></tr>
+                <tr><td>Memória extra</td><td>ponteiros</td><td>fator de carga maior</td></tr>
+                <tr><td>Pior caso</td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p><strong>Fator de carga</strong> é <code>n / capacidade</code>. Quanto maior, mais colisões. Em endereçamento aberto, costuma-se redimensionar (rehash) antes de chegar a 1 — por exemplo, em 0,7.</p>
+
+          <div class="callout callout--amber">
+            <h3>Hash não ordena</h3>
+            <p>Uma tabela hash é ótima para “existe?” e “qual o valor dessa chave?”, mas não mantém ordem de inserção nem permite percorrer em ordem crescente. Para isso, use lista, árvore ou uma estrutura auxiliar.</p>
+          </div>
+
+          <div class="prova-links">
+            <span class="label">Na prova</span>
+            <a class="prova-link" href="prova1.html#q6">P1 · Q6</a>
+            <a class="prova-link" href="prova1.html#q9">P1 · Q9</a>
+          </div>
+        </section>
+
+        <section class="content-section" id="arvores" data-content-section>
+          <h2>7. Árvores binárias e percursos</h2>
+          <p>Uma árvore binária é uma estrutura hierárquica em que cada nó tem no máximo dois filhos: esquerdo e direito. Termos importantes: <strong>raiz</strong> (nó superior), <strong>folha</strong> (sem filhos), <strong>nível</strong> (distância da raiz) e <strong>altura</strong> (maior caminho até uma folha).</p>
+
+          <div class="callout callout--accent">
+            <h3>Fórmula da árvore cheia</h3>
+            <p>Se a raiz está no nível 0, uma árvore de altura <code>h</code> tem <code>h + 1</code> níveis. O número máximo de nós é <code>2^(h + 1) − 1</code>. Para <code>h = 5</code>: <code>2⁶ − 1 = 63</code>.</p>
+          </div>
+
+          <h3>Os três percursos principais</h3>
+          <pre class="diagram">        50
+       /  \
+     30    70
+    /  \  /  \
+   20  40 60  80</pre>
+
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Percurso</th><th>Ordem</th><th>Resultado</th><th>Uso</th></tr></thead>
+              <tbody>
+                <tr><td>Pré-ordem</td><td>raiz, esquerda, direita</td><td>50, 30, 20, 40, 70, 60, 80</td><td>copiar/serializar a árvore</td></tr>
+                <tr><td>Em ordem</td><td>esquerda, raiz, direita</td><td>20, 30, 40, 50, 60, 70, 80</td><td>listar ABB em ordem crescente</td></tr>
+                <tr><td>Pós-ordem</td><td>esquerda, direita, raiz</td><td>20, 40, 30, 60, 80, 70, 50</td><td>liberar nós, avaliar expressões</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <pre class="code"><code>void emOrdem(No* raiz) {
+    if (raiz == NULL) return;
+    emOrdem(raiz-&gt;esq);
+    printf("%d ", raiz-&gt;valor);
+    emOrdem(raiz-&gt;dir);
+}
+
+void preOrdem(No* raiz) {
+    if (raiz == NULL) return;
+    printf("%d ", raiz-&gt;valor);
+    preOrdem(raiz-&gt;esq);
+    preOrdem(raiz-&gt;dir);
+}
+
+void posOrdem(No* raiz) {
+    if (raiz == NULL) return;
+    posOrdem(raiz-&gt;esq);
+    posOrdem(raiz-&gt;dir);
+    printf("%d ", raiz-&gt;valor);
+}</code></pre>
+
+          <h3>Reconstrução</h3>
+          <p>Com <strong>pré-ordem + em ordem</strong>, é possível reconstruir uma árvore binária com valores distintos: a pré-ordem revela a raiz; a em ordem mostra quais nós estão à esquerda e à direita. O mesmo vale para pós-ordem + em ordem.</p>
+
+          <div class="callout callout--amber">
+            <h3>Cuidado com a convenção de altura</h3>
+            <p>Algumas provas usam folha com altura 0 e subárvore vazia com altura −1; outras contam nós. O número máximo de nós, porém, depende apenas de a raiz estar no nível 0: níveis 0 a <code>h</code> = <code>h + 1</code> níveis.</p>
+          </div>
+
+          <div class="prova-links">
+            <span class="label">Na prova</span>
+            <a class="prova-link" href="prova2.html#q1">P2 · Q1</a>
+            <a class="prova-link" href="prova2.html#q2">P2 · Q2</a>
+          </div>
+        </section>
+
+        <section class="content-section" id="abb" data-content-section>
+          <h2>8. Árvore binária de busca (ABB)</h2>
+          <p>Uma ABB é uma árvore binária com uma regra: para todo nó, as chaves da subárvore esquerda são menores e as da direita são maiores. Isso permite busca, inserção e remoção em <code>O(h)</code>.</p>
+
+          <pre class="diagram">        50
+       /  \
+     30    70
+    /  \  /  \
+   20  40 60  80
+
+Em ordem: 20, 30, 40, 50, 60, 70, 80  (crescente)</pre>
+
+          <pre class="code"><code>No* buscar(No* raiz, int chave) {
+    if (raiz == NULL || raiz-&gt;valor == chave)
+        return raiz;
+
+    if (chave &lt; raiz-&gt;valor)
+        return buscar(raiz-&gt;esq, chave);
+
+    return buscar(raiz-&gt;dir, chave);
+}</code></pre>
+
+          <h3>Inserção</h3>
+          <p>Desce pela árvore comparando a chave. Ao encontrar um ponteiro <code>NULL</code>, o novo nó entra ali. A ordem de inserção influencia a forma da árvore: valores crescentes geram uma lista encadeada (pior caso).</p>
+
+          <h3>Remoção: três casos</h3>
+          <ul>
+            <li><strong>Folha:</strong> remove diretamente.</li>
+            <li><strong>Um filho:</strong> o filho substitui o nó removido.</li>
+            <li><strong>Dois filhos:</strong> substitui pelo <strong>sucessor em ordem</strong> (menor da subárvore direita) ou pelo antecessor (maior da subárvore esquerda), e remove o substituto da posição original.</li>
+          </ul>
+
+          <pre class="diagram">Remover 50 da árvore:
+
+        50                    60
+       /  \                  /  \
+     30    75      →       30    75
+    /  \  /  \            /  \  /  \
+   20  40 60  90         20  40 65  90
+      /    \                /
+     35     65             35
+
+Sucessor em ordem de 50 = 60.
+O 60 original tinha filho direito 65, que sobe para o lugar dele.</pre>
+
+          <h3>Validar se uma árvore é ABB</h3>
+          <p>Não basta comparar cada nó apenas com seus filhos diretos. É preciso garantir que <em>toda</em> a subárvore esquerda seja menor. A validação por intervalo é <code>O(n)</code>:</p>
+
+          <pre class="code"><code>#include &lt;limits.h&gt;
+
+int verifica(No* no, long min, long max) {
+    if (no == NULL) return 1;
+    if (no-&gt;valor &lt;= min || no-&gt;valor &gt;= max) return 0;
+
+    return verifica(no-&gt;esq, min, no-&gt;valor) &amp;&amp;
+           verifica(no-&gt;dir, no-&gt;valor, max);
+}
+
+int ehABB(No* raiz) {
+    return verifica(raiz, LONG_MIN, LONG_MAX);
+}</code></pre>
+
+          <p>Outra estratégia é fazer o percurso em ordem e verificar se a sequência é estritamente crescente.</p>
+
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Operação</th><th>ABB balanceada</th><th>ABB degenerada</th></tr></thead>
+              <tbody>
+                <tr><td>Busca</td><td><span class="big-o">O(log n)</span></td><td><span class="big-o">O(n)</span></td></tr>
+                <tr><td>Inserção</td><td><span class="big-o">O(log n)</span></td><td><span class="big-o">O(n)</span></td></tr>
+                <tr><td>Remoção</td><td><span class="big-o">O(log n)</span></td><td><span class="big-o">O(n)</span></td></tr>
+                <tr><td>Em ordem</td><td><span class="big-o">O(n)</span></td><td><span class="big-o">O(n)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prova-links">
+            <span class="label">Na prova</span>
+            <a class="prova-link" href="prova2.html#q3">P2 · Q3</a>
+            <a class="prova-link" href="prova2.html#q4">P2 · Q4</a>
+            <a class="prova-link" href="prova2.html#q11">P2 · Q11</a>
+          </div>
+        </section>
+
+        <section class="content-section" id="avl" data-content-section>
+          <h2>9. Árvores AVL</h2>
+          <p>Uma AVL é uma ABB que se mantém balanceada. Para cada nó, o <strong>fator de balanceamento</strong> é <code>FB = altura(esquerda) − altura(direita)</code> e deve estar entre −1 e +1. Quando uma inserção ou remoção viola essa regra, rotações restauram o equilíbrio.</p>
+
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Caso</th><th>FB do nó</th><th>FB do filho</th><th>Correção</th></tr></thead>
+              <tbody>
+                <tr><td>LL</td><td><code>+2</code></td><td>esquerdo <code>+1</code></td><td>rotação simples à direita</td></tr>
+                <tr><td>RR</td><td><code>−2</code></td><td>direito <code>−1</code></td><td>rotação simples à esquerda</td></tr>
+                <tr><td>LR</td><td><code>+2</code></td><td>esquerdo <code>−1</code></td><td>esquerda no filho, depois direita no nó</td></tr>
+                <tr><td>RL</td><td><code>−2</code></td><td>direito <code>+1</code></td><td>direita no filho, depois esquerda no nó</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Rotações</h3>
+          <pre class="code"><code>No* rotacaoDireita(No* y) {
+    No* x = y-&gt;esq;
+    No* T2 = x-&gt;dir;
+
+    x-&gt;dir = y;
+    y-&gt;esq = T2;
+
+    return x; /* nova raiz da subárvore */
+}
+
+No* rotacaoEsquerda(No* x) {
+    No* y = x-&gt;dir;
+    No* T2 = y-&gt;esq;
+
+    y-&gt;esq = x;
+    x-&gt;dir = T2;
+
+    return y; /* nova raiz da subárvore */
+}</code></pre>
+
+          <h3>Os quatro casos em imagem</h3>
+          <pre class="diagram">LL: +2 / +1                  RR: −2 / −1
+      z                            z
+     /                              \
+    y      rotação à direita         y     rotação à esquerda
+   /        em z          →          \      em z          →
+  x                                  x
+
+LR: +2 / −1                  RL: −2 / +1
+      z                            z
+     /                              \
+    y                               y
+     \                             /
+      x                           x
+
+LR: esquerda em y, depois direita em z.
+RL: direita em y, depois esquerda em z.</pre>
+
+          <h3>Exemplo de inserção (Prova 2, Q5)</h3>
+          <p>Inserindo <code>50, 30, 70, 20, 40, 35</code>, o 35 entra à esquerda de 40 e deixa o 50 com <code>FB = +2</code>; o filho 30 tem <code>FB = −1</code>. É um caso LR.</p>
+
+          <pre class="diagram">        50  (+2)
+       /  \
+     30    70
+    /  \
+   20  40
+       /
+      35
+
+1) rotação à esquerda em 30:
+
+        50
+       /  \
+     40    70
+    /
+   30
+   / \
+  20 35
+
+2) rotação à direita em 50:
+
+        40
+       /  \
+     30    50
+    / \      \
+   20 35      70</pre>
+
+          <h3>Remoção</h3>
+          <p>A remoção segue os casos da ABB e depois recalcula os fatores no caminho de volta até a raiz. Uma rotação pode desbalancear um ancestral, então o processo pode ter mais de uma etapa — como na questão 9 da Prova 2, em que uma RSD em 30 é seguida de uma RSE em 50.</p>
+
+          <div class="callout callout--accent">
+            <h3>Por que AVL importa</h3>
+            <p>A altura fica <code>O(log n)</code>, então busca, inserção e remoção são <code>O(log n)</code> no pior caso. O custo é manter as rotações e os fatores atualizados.</p>
+          </div>
+
+          <div class="prova-links">
+            <span class="label">Na prova</span>
+            <a class="prova-link" href="prova2.html#q5">P2 · Q5</a>
+            <a class="prova-link" href="prova2.html#q7">P2 · Q7</a>
+            <a class="prova-link" href="prova2.html#q9">P2 · Q9</a>
+          </div>
+        </section>
+
+        <section class="content-section" id="ordenacao" data-content-section>
+          <h2>10. Algoritmos de ordenação</h2>
+          <p>Ordenar é colocar os elementos em uma ordem. Os algoritmos simples (Bubble, Selection, Insertion) são <code>O(n²)</code>; os eficientes (Merge, Quick, Heap) chegam a <code>O(n log n)</code>.</p>
+
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Algoritmo</th><th>Melhor</th><th>Médio</th><th>Pior</th><th>Extra</th><th>Estável?</th></tr></thead>
+              <tbody>
+                <tr><td>Bubble Sort</td><td><span class="big-o">O(n)</span></td><td><span class="big-o">O(n²)</span></td><td><span class="big-o">O(n²)</span></td><td><code>O(1)</code></td><td>sim</td></tr>
+                <tr><td>Selection Sort</td><td><span class="big-o">O(n²)</span></td><td><span class="big-o">O(n²)</span></td><td><span class="big-o">O(n²)</span></td><td><code>O(1)</code></td><td>não</td></tr>
+                <tr><td>Insertion Sort</td><td><span class="big-o">O(n)</span></td><td><span class="big-o">O(n²)</span></td><td><span class="big-o">O(n²)</span></td><td><code>O(1)</code></td><td>sim</td></tr>
+                <tr><td>Merge Sort</td><td><span class="big-o">O(n log n)</span></td><td><span class="big-o">O(n log n)</span></td><td><span class="big-o">O(n log n)</span></td><td><code>O(n)</code></td><td>sim</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Ideias centrais</h3>
+          <ul>
+            <li><strong>Bubble:</strong> compara vizinhos e troca se estiverem fora de ordem. A cada passagem, o maior vai para o fim.</li>
+            <li><strong>Selection:</strong> encontra o menor da parte não ordenada e o coloca na posição seguinte da parte ordenada. Faz poucas trocas.</li>
+            <li><strong>Insertion:</strong> mantém uma região ordenada à esquerda e insere o próximo elemento na posição correta. Muito bom para vetores quase ordenados.</li>
+            <li><strong>Merge:</strong> divide o vetor ao meio recursivamente e intercala subvetores ordenados. Previsível e estável, mas usa memória extra.</li>
+          </ul>
+
+          <h3>Merge Sort passo a passo</h3>
+          <pre class="diagram">[31, 12, 44, 5, 27, 19, 38, 16]
+        ↓ divide
+[31, 12, 44, 5]   [27, 19, 38, 16]
+        ↓
+[31, 12] [44, 5]  [27, 19] [38, 16]
+        ↓
+[31] [12] [44] [5] [27] [19] [38] [16]
+
+intercala:
+[12, 31] [5, 44] [19, 27] [16, 38]
+        ↓
+[5, 12, 31, 44] [16, 19, 27, 38]
+        ↓
+[5, 12, 16, 19, 27, 31, 38, 44]</pre>
+
+          <p>A intercalagem compara os primeiros elementos das duas metades e copia o menor para o vetor resultado. Como cada nível da recursão percorre <code>n</code> elementos e há <code>log n</code> níveis, o custo é <code>O(n log n)</code>.</p>
+
+          <div class="callout callout--amber">
+            <h3>Estabilidade</h3>
+            <p>Um algoritmo é <strong>estável</strong> quando preserva a ordem relativa de elementos com chaves iguais. Isso importa em ordenações por múltiplos critérios. Merge e Insertion são estáveis; Selection tradicional não é.</p>
+          </div>
+
+          <div class="prova-links">
+            <span class="label">Na prova</span>
+            <a class="prova-link" href="prova2.html#q8">P2 · Q8</a>
+            <a class="prova-link" href="prova2.html#q10">P2 · Q10</a>
+          </div>
+        </section>
+
+        <section class="content-section" id="busca" data-content-section>
+          <h2>11. Busca binária</h2>
+          <p>A busca binária encontra um valor em um vetor <strong>ordenado</strong> comparando o alvo com o elemento central. A cada passo, descarta metade do intervalo — por isso <code>O(log n)</code>.</p>
+
+          <pre class="code"><code>int buscaBinaria(int v[], int n, int alvo) {
+    int inicio = 0, fim = n - 1;
+
+    while (inicio &lt;= fim) {
+        int meio = inicio + (fim - inicio) / 2; /* evita overflow */
+
+        if (v[meio] == alvo) return meio;
+        if (v[meio] &lt; alvo) inicio = meio + 1;
+        else fim = meio - 1;
+    }
+    return -1; /* não encontrado */
+}</code></pre>
+
+          <h3>Exemplo: procurar 31</h3>
+          <p>Vetor ordenado: <code>[5, 12, 16, 19, 27, 31, 38, 44]</code> (índices 0 a 7).</p>
+
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Iteração</th><th>início</th><th>fim</th><th>meio</th><th>V[meio]</th><th>Ação</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>0</td><td>7</td><td>3</td><td>19</td><td>31 &gt; 19 → início = 4</td></tr>
+                <tr><td>2</td><td>4</td><td>7</td><td>5</td><td>31</td><td>encontrado</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Erros comuns</h3>
+          <ul>
+            <li>Usar busca binária em vetor <strong>não ordenado</strong>.</li>
+            <li>Não atualizar <code>inicio</code> como <code>meio + 1</code> ou <code>fim</code> como <code>meio − 1</code>, causando laço infinito.</li>
+            <li>Calcular <code>(inicio + fim) / 2</code> com inteiros muito grandes e estourar; prefira <code>inicio + (fim − inicio) / 2</code>.</li>
+            <li>Usar <code>&lt;</code> em vez de <code>&lt;=</code> no laço e perder o caso de um único elemento.</li>
+          </ul>
+
+          <div class="callout callout--accent">
+            <h3>Busca binária × ABB</h3>
+            <p>A busca em uma ABB balanceada segue a mesma ideia: em cada nó, decide-se ir à esquerda ou à direita. A diferença é que a ABB já mantém a ordem na estrutura, sem precisar de um vetor ordenado separado.</p>
+          </div>
+
+          <div class="prova-links">
+            <span class="label">Na prova</span>
+            <a class="prova-link" href="prova2.html#q6">P2 · Q6</a>
+            <a class="prova-link" href="prova2.html#q10">P2 · Q10</a>
+          </div>
+        </section>
+
+        <section class="content-section" id="checklist" data-content-section>
+          <h2>Checklist de véspera</h2>
+          <p>Se você conseguir explicar cada item abaixo em voz alta, está pronto para as duas provas.</p>
+          <ul>
+            <li>Sei diferenciar <code>O(1)</code>, <code>O(log n)</code>, <code>O(n)</code>, <code>O(n log n)</code> e <code>O(n²)</code>.</li>
+            <li>Sei por que remover um nó conhecido é <code>O(1)</code> na lista dupla e <code>O(n)</code> na simples.</li>
+            <li>Sei implementar uma fila circular com <code>% MAX</code> e explicar o bug de <code>fim &gt; MAX</code>.</li>
+            <li>Sei a diferença entre encadeamento separado e endereçamento aberto, incluindo tombstone.</li>
+            <li>Sei reconstruir uma árvore com pré-ordem + em ordem.</li>
+            <li>Sei remover um nó com dois filhos usando o sucessor em ordem.</li>
+            <li>Sei identificar os casos LL, RR, LR e RL e aplicar as rotações na ordem certa.</li>
+            <li>Sei explicar por que o Merge Sort é <code>O(n log n)</code> e a busca binária é <code>O(log n)</code>.</li>
+            <li>Sei por que passar <code>No*</code> por valor não atualiza a cabeça da lista no chamador.</li>
+          </ul>
+          <div class="callout callout--green">
+            <h3>Hora de praticar</h3>
+            <p>Volte às questões, tente resolver sem olhar a resposta e use o botão “Revisar” para acompanhar o que já dominou.</p>
+            <p><a class="btn btn--primary btn--sm" href="prova1.html">Ir para a Prova 1</a> <a class="btn btn--ghost btn--sm" href="prova2.html">Ir para a Prova 2</a></p>
+          </div>
+        </section>
+
+        <div class="page-nav">
+          <a href="prova1.html">
+            <small>Prova 1</small>
+            <strong>Listas, pilhas, filas e hash</strong>
+          </a>
+          <a class="next" href="prova2.html">
+            <small>Prova 2</small>
+            <strong>Árvores, AVL, ordenação e busca</strong>
+          </a>
+        </div>
+      </main>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">{ }</span>
+            <span class="brand-text">EDA<span class="brand-dot">.</span>Resoluções<small>Estrutura de Dados</small></span>
+          </a>
+          <p>Gabaritos comentados, conceitos e revisão para as provas de Estrutura de Dados. Material de estudo independente.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Provas</h2>
+          <a href="prova1.html">1º Bimestre</a>
+          <a href="prova2.html">2º Bimestre</a>
+          <a href="conteudo.html">Guia de conteúdo</a>
+        </div>
+        <div class="footer-col">
+          <h2>Temas</h2>
+          <a href="conteudo.html#listas">Listas</a>
+          <a href="conteudo.html#hash">Hash</a>
+          <a href="conteudo.html#avl">AVL</a>
+          <a href="conteudo.html#ordenacao">Ordenação</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> EDA · Resoluções. Feito para estudar melhor.</p>
+        <p>Conteúdo baseado nas provas e no gabarito fornecidos.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

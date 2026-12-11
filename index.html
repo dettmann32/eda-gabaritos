@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EDA · Gabaritos comentados — Estrutura de Dados</title>
+  <meta name="description" content="Resoluções comentadas das provas de Estrutura de Dados: listas, pilhas, filas, tabelas hash, árvores, AVL, ordenação e busca binária. Estude com gabarito, explicações e progresso salvo.">
+  <meta name="theme-color" content="#0b0d14">
+  <meta property="og:title" content="EDA · Gabaritos comentados">
+  <meta property="og:description" content="As duas provas de Estrutura de Dados resolvidas, com o conceito por trás de cada questão.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("eda:theme");
+        var theme = stored ? JSON.parse(stored) : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+      } catch (error) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="EDA Gabaritos comentados — início">
+        <span class="brand-mark" aria-hidden="true">{ }</span>
+        <span class="brand-text">EDA<span class="brand-dot">.</span>Resoluções<small>Estrutura de Dados</small></span>
+      </a>
+
+      <nav class="site-nav" id="menu-principal" data-nav aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="prova1.html">1º Bimestre</a>
+        <a href="prova2.html">2º Bimestre</a>
+        <a href="conteudo.html">Conteúdo</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema" title="Alternar tema">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Estrutura de Dados · 1º e 2º bimestre</span>
+          <h1>Entenda a resposta.<br><em>Depois</em> memorize.</h1>
+          <p class="hero-lead">
+            As duas provas resolvidas questão por questão, com o conceito por trás de cada alternativa,
+            um guia de revisão e progresso salvo no seu navegador. Sem cadastro, sem enrolação.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#provas">
+              Começar a estudar
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="conteudo.html">
+              Ver guia de conteúdo
+            </a>
+          </div>
+          <div class="hero-stats" aria-label="Conteúdo do site">
+            <div class="hero-stat"><strong>2</strong><span>Provas</span></div>
+            <div class="hero-stat"><strong>21</strong><span>Questões</span></div>
+            <div class="hero-stat"><strong>11</strong><span>Temas</span></div>
+            <div class="hero-stat"><strong>100%</strong><span>Comentado</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="code-window">
+            <div class="window-bar">
+              <span class="window-dot"></span>
+              <span class="window-dot"></span>
+              <span class="window-dot"></span>
+              <span class="window-title">abb.c</span>
+            </div>
+            <pre><code><span class="tok-com">// percurso em ordem: chaves crescentes</span>
+<span class="tok-type">void</span> <span class="tok-fn">emOrdem</span>(No *raiz) {
+  <span class="tok-key">if</span> (raiz == <span class="tok-num">NULL</span>) <span class="tok-key">return</span>;
+
+  emOrdem(raiz-&gt;esq);
+  printf(<span class="tok-str">"%d "</span>, raiz-&gt;valor);
+  emOrdem(raiz-&gt;dir);
+}
+
+<span class="tok-com">// altura e fator de balanceamento</span>
+<span class="tok-type">int</span> <span class="tok-fn">FB</span>(No *no) {
+  <span class="tok-key">return</span> altura(no-&gt;esq)
+       - altura(no-&gt;dir);
+}</code></pre>
+          </div>
+          <div class="visual-chip"><span class="pulse-dot"></span> ABB balanceada · O(log n)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="provas">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Escolha o seu ponto de partida</span>
+          <h2>Duas provas. Um caminho claro.</h2>
+          <p>Cada questão tem gabarito, justificativa e uma caixa de conceito. O progresso fica salvo neste navegador.</p>
+        </div>
+
+        <div class="exam-grid">
+          <a class="exam-card" href="prova1.html" data-exam="p1" data-total="10">
+            <div class="exam-card-top">
+              <span class="exam-number">Prova 01 · 1º Bimestre</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </div>
+            <h3>Listas, pilhas, filas e hash</h3>
+            <p>Playlist com lista duplamente encadeada, Undo/Redo com pilhas, fila circular, validação de HTML, tabela hash com encadeamento e fila de tarefas.</p>
+            <div class="topic-pills">
+              <span class="pill">Lista dupla</span>
+              <span class="pill">Pilhas</span>
+              <span class="pill">Fila circular</span>
+              <span class="pill">Hash</span>
+            </div>
+            <div class="exam-card-progress">
+              <div class="progress-track" role="progressbar" aria-label="Progresso da Prova 1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-fill" data-exam-progress-bar></div>
+              </div>
+              <span data-exam-progress-text>0 de 10 revisadas</span>
+            </div>
+            <span class="card-arrow">Abrir resolução
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+
+          <a class="exam-card" href="prova2.html" data-exam="p2" data-total="11">
+            <div class="exam-card-top">
+              <span class="exam-number">Prova 02 · 2º Bimestre</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </div>
+            <h3>Árvores, AVL, ordenação e busca</h3>
+            <p>Percursos de árvores binárias, propriedades da ABB, remoção pelo sucessor, rotações AVL, Merge Sort, busca binária e validação de ABB em C.</p>
+            <div class="topic-pills">
+              <span class="pill">Árvores</span>
+              <span class="pill">ABB</span>
+              <span class="pill">AVL</span>
+              <span class="pill">Merge Sort</span>
+              <span class="pill">Busca binária</span>
+            </div>
+            <div class="exam-card-progress">
+              <div class="progress-track" role="progressbar" aria-label="Progresso da Prova 2" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-fill" data-exam-progress-bar></div>
+              </div>
+              <span data-exam-progress-text>0 de 11 revisadas</span>
+            </div>
+            <span class="card-arrow">Abrir resolução
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Como funciona</span>
+          <h2>Feito para aprender, não só para conferir.</h2>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h3>Gabarito rápido</h3>
+            <p>As 8 objetivas de cada prova em uma tabela clicável, para conferir sem perder tempo.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+            </div>
+            <h3>Explicação do conceito</h3>
+            <p>Cada resposta abre com o “por quê” e uma caixa de conceito para revisar a teoria.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <h3>Guia de revisão</h3>
+            <p>Um guia separado com complexidades, tabelas comparativas, códigos e diagramas.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg>
+            </div>
+            <h3>Progresso local</h3>
+            <p>Marque questões revisadas. O andamento fica salvo no navegador, sem login.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="mapa">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Mapa do conteúdo</span>
+          <h2>Vá direto ao tema que precisa reforçar.</h2>
+          <p>O guia cobre tudo o que aparece nas duas provas, do ponteiro em C à rotação AVL.</p>
+        </div>
+        <div class="topic-grid">
+          <a class="topic-link" href="conteudo.html#complexidade"><span>Complexidade e Big-O</span><span>01</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="topic-link" href="conteudo.html#memoria"><span>Ponteiros e memória em C</span><span>02</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="topic-link" href="conteudo.html#listas"><span>Listas encadeadas</span><span>03</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="topic-link" href="conteudo.html#pilhas"><span>Pilhas e recursão</span><span>04</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="topic-link" href="conteudo.html#filas"><span>Filas e buffer circular</span><span>05</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="topic-link" href="conteudo.html#hash"><span>Tabelas hash</span><span>06</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="topic-link" href="conteudo.html#arvores"><span>Árvores e percursos</span><span>07</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="topic-link" href="conteudo.html#abb"><span>Árvore binária de busca</span><span>08</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="topic-link" href="conteudo.html#avl"><span>Árvores AVL</span><span>09</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="topic-link" href="conteudo.html#ordenacao"><span>Algoritmos de ordenação</span><span>10</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="topic-link" href="conteudo.html#busca"><span>Busca binária</span><span>11</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="callout callout--accent">
+          <h3>Uma dica de estudo</h3>
+          <p>Antes de abrir o gabarito, escreva em uma folha o que o enunciado pede e qual estrutura resolve o problema. Só depois compare com a explicação. O erro corrigido ativamente fixa muito mais do que a leitura passiva da resposta.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">{ }</span>
+            <span class="brand-text">EDA<span class="brand-dot">.</span>Resoluções<small>Estrutura de Dados</small></span>
+          </a>
+          <p>Gabaritos comentados, conceitos e revisão para as provas de Estrutura de Dados. Material de estudo independente.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Provas</h2>
+          <a href="prova1.html">1º Bimestre</a>
+          <a href="prova2.html">2º Bimestre</a>
+          <a href="conteudo.html">Guia de conteúdo</a>
+        </div>
+        <div class="footer-col">
+          <h2>Temas</h2>
+          <a href="conteudo.html#listas">Listas</a>
+          <a href="conteudo.html#hash">Hash</a>
+          <a href="conteudo.html#avl">AVL</a>
+          <a href="conteudo.html#ordenacao">Ordenação</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> EDA · Resoluções. Feito para estudar melhor.</p>
+        <p>Conteúdo baseado nas provas e no gabarito fornecidos.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
